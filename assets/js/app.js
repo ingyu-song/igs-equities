@@ -78,6 +78,7 @@ const I18N = {
     'pulse.sub': '1D 평균',
     'cat.title': '실적 캐탈리스트',
     'cat.count': '{n}건 예정',
+    'cat.empty': '현재 예정된 실적발표 일정이 없습니다.',
     'news.title': '실시간 데스크 와이어',
     'news.global': '글로벌',
     'news.kr': '국내',
@@ -172,6 +173,7 @@ const I18N = {
     'pulse.sub': '1D Avg',
     'cat.title': 'Earnings Catalysts',
     'cat.count': '{n} upcoming',
+    'cat.empty': 'No scheduled earnings in the current window.',
     'news.title': 'Live Desk Wire',
     'news.global': 'Global',
     'news.kr': 'Korea',
@@ -266,6 +268,7 @@ const I18N = {
     'pulse.sub': '日均涨跌',
     'cat.title': '财报催化日历',
     'cat.count': '{n} 场即将发布',
+    'cat.empty': '近期暂无已公布的财报日程。',
     'news.title': '实时资讯专线',
     'news.global': '全球',
     'news.kr': '韩国',
@@ -497,7 +500,8 @@ function renderTickerTape() {
   }
   const ts = (s && s.updatedAt) || (state.coverage && state.coverage.updatedAt) || '';
   if (ts) {
-    parts.push(`<span class="tape-item" style="margin-left:auto"><span class="tape-lbl">${esc(t('tape.synced'))}</span><span>${esc(ts)} KST</span></span>`);
+    const shortTs = ts.length > 10 ? ts.slice(5) : ts;
+    parts.push(`<span class="tape-item" style="margin-left:auto"><span class="tape-lbl">${esc(t('tape.synced'))}</span><span>${esc(shortTs)} KST</span></span>`);
   }
   if (parts.length) {
     $('#tickerTape').innerHTML = parts.join('<span class="tape-sep" aria-hidden="true"></span>');
@@ -642,7 +646,7 @@ function renderCoverage() {
                 <i class="chg-bar-mid"></i>
                 <i class="chg-bar-fill ${r.chg >= 0 ? 'up' : 'dn'}" style="width:${barW.toFixed(1)}%"></i>
               </span>
-              <span class="${cls}">${fmtSignedPct(r.chg, 2)}</span>
+              <span class="chg-val ${cls}">${fmtSignedPct(r.chg, 2)}</span>
             </div>
           </td>
           <td class="num ticker-code">${esc(r.nextEarnings ? r.nextEarnings.slice(5) : '–')}</td>
@@ -696,19 +700,21 @@ function renderCoverage() {
     .sort((a, b) => a.days - b.days)
     .slice(0, 6);
   $('#catCount').textContent = t('cat.count', { n: cats.length });
-  $('#catalystList').innerHTML = cats.map(c => {
-    const alias = (c.newsAliases && c.newsAliases[0]) || c.name;
-    const lbl = LANG === 'ko' ? c.name : alias;
-    const dTxt = c.days >= 0 ? `D-${c.days}` : `D+${Math.abs(c.days)}`;
-    return `<div class="cat-row">
-      <div class="cat-row__left">
-        <span class="d-badge">${dTxt}</span>
-        <span class="cat-row__name">${esc(lbl)}</span>
-        <span class="ticker-code">${esc(c.ticker)}</span>
-      </div>
-      <span class="ticker-code">${esc(c.nextEarnings)}</span>
-    </div>`;
-  }).join('');
+  $('#catalystList').innerHTML = cats.length
+    ? cats.map(c => {
+        const alias = (c.newsAliases && c.newsAliases[0]) || c.name;
+        const lbl = LANG === 'ko' ? c.name : alias;
+        const dTxt = c.days >= 0 ? `D-${c.days}` : `D+${Math.abs(c.days)}`;
+        return `<div class="cat-row">
+          <div class="cat-row__left">
+            <span class="d-badge">${dTxt}</span>
+            <span class="cat-row__name">${esc(lbl)}</span>
+            <span class="ticker-code">${esc(c.ticker)}</span>
+          </div>
+          <span class="ticker-code">${esc(c.nextEarnings)}</span>
+        </div>`;
+      }).join('')
+    : `<p class="empty-row" style="padding:14px 4px !important;font-size:12px">${esc(t('cat.empty'))}</p>`;
 }
 
 function renderNews() {

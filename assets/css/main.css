@@ -146,7 +146,7 @@ button { font: inherit; cursor: pointer; }
 .ticker-tape__in {
   display: flex;
   align-items: center;
-  gap: 18px;
+  gap: 12px;
   padding-block: 8px;
   overflow-x: auto;
   white-space: nowrap;
@@ -372,6 +372,11 @@ button { font: inherit; cursor: pointer; }
   color: var(--bg);
   white-space: nowrap;
 }
+:root[data-theme="dark"] .badge-solid {
+  background: rgba(255, 255, 255, 0.10);
+  color: #F4F4F5;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
 .meta-ts { font: 400 11px/1 var(--mono); color: var(--mute); white-space: nowrap; }
 
 .book-hero-row {
@@ -536,8 +541,8 @@ button { font: inherit; cursor: pointer; }
 
 .chips--scroll {
   display: flex;
+  flex-wrap: wrap;
   gap: 6px;
-  overflow-x: auto;
   padding-bottom: 10px;
   margin-bottom: 6px;
   border-bottom: 1px solid var(--line);
@@ -596,6 +601,7 @@ button { font: inherit; cursor: pointer; }
 }
 
 .chg-cell { display: inline-flex; align-items: center; justify-content: flex-end; gap: 8px; }
+.chg-val { min-width: 60px; text-align: right; display: inline-block; }
 .chg-bar-wrap {
   width: 48px;
   height: 6px;
@@ -671,6 +677,7 @@ button { font: inherit; cursor: pointer; }
 :root[data-theme="dark"] .d-badge { color: #FB7185; border-color: rgba(251, 113, 133, 0.45); }
 
 /* Live Desk Wire (News) */
+.active-filter[hidden] { display: none; }
 .active-filter {
   display: flex;
   align-items: center;
@@ -684,7 +691,8 @@ button { font: inherit; cursor: pointer; }
   font-weight: 600;
   color: var(--burg);
 }
-:root[data-theme="dark"] .active-filter { color: #FB7185; }
+:root[data-theme="dark"] .active-filter[hidden] { display: none; }
+.active-filter { color: #FB7185; }
 .active-filter button {
   background: transparent;
   border: 0;
@@ -704,6 +712,7 @@ button { font: inherit; cursor: pointer; }
 .news-item:hover { border-left-color: var(--burg); background: var(--burg-04); }
 .news-item__meta { display: flex; align-items: center; gap: 6px; font-size: 10.5px; color: var(--mute); margin-bottom: 3px; }
 .news-item__ticker { font: 600 10px var(--mono); padding: 1px 6px; background: var(--ink); color: var(--bg); }
+:root[data-theme="dark"] .news-item__ticker { background: rgba(152, 27, 57, 0.45); color: #F4F4F5; border: 1px solid rgba(251, 113, 133, 0.35); }
 .news-item__title { font-size: 12.2px; font-weight: 600; color: var(--ink); line-height: 1.4; }
 .news-item__sum { font-size: 11.2px; color: var(--mute); margin-top: 3px; line-height: 1.45; }
 
