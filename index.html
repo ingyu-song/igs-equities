@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IGS Equities — IGS Partners</title>
+  <meta name="description" content="Public Equities Sleeve of IGS Partners — Live coverage universe, earnings catalysts, fundamental memos, and AI paper fund.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23FFFFFF'/%3E%3Crect x='1' y='1' width='62' height='62' fill='none' stroke='%23141414' stroke-width='2'/%3E%3Crect x='0' y='58' width='64' height='6' fill='%236E0D25'/%3E%3Ctext x='32' y='38' text-anchor='middle' fill='%230A0A0A' font-family='Georgia,serif' font-size='21' font-weight='600' letter-spacing='2'%3EIGS%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=DM+Mono:wght@400;500&family=Inter:wght@300;400;500;600;700&family=Noto+Sans+KR:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;600;700&family=Noto+Serif+KR:wght@400;500;600&family=Noto+Serif+SC:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/main.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <!-- Shared IGS Partners Institutional Logo Symbol -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="igsLogoMark" viewBox="0 0 80 80">
+        <rect x="0.75" y="0.75" width="78.5" height="78.5" fill="#FFFFFF" stroke="#181818" stroke-width="1.5"/>
+        <rect x="0" y="74" width="80" height="6" fill="#6E0D25"/>
+        <text x="41.2" y="46.5" text-anchor="middle" fill="#0A0A0A" font-family="Cormorant Garamond, Georgia, 'Times New Roman', serif" font-size="27" font-weight="600" letter-spacing="3">IGS</text>
+        <line x1="26" y1="56.5" x2="54" y2="56.5" stroke="#6E0D25" stroke-width="1.4"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- ===================== STICKY PARENT-UNIFIED TOP BAR ===================== -->
+  <header class="igs-topbar">
+    <div class="igs-topbar__in">
+      <div class="igs-topbar__left">
+        <a href="https://ingyu-song.github.io/igs-partners/" class="parent-back-pill" data-i18n="parent.back">← IGS Partners</a>
+        <span class="topbar-sep" aria-hidden="true">|</span>
+        <a href="./" class="brand-lockup" aria-label="IGS Equities Home">
+          <svg class="brand-mark" aria-hidden="true"><use href="#igsLogoMark"/></svg>
+          <span class="brand-word"><strong>IGS</strong><i class="brand-dot"></i><em>EQUITIES</em></span>
+        </a>
+      </div>
+      <div class="igs-topbar__right">
+        <a href="https://ingyu-song.github.io/igs-research/" class="topbar-link" target="_blank" rel="noopener">IGS Research ↗</a>
+        <div class="lang-toggle" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-btn lang-btn--active" data-lang="ko" aria-pressed="true">한</button>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+          <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false">中</button>
+        </div>
+        <button type="button" class="theme-btn" id="themeToggle" aria-label="Toggle Light/Dark theme">☾ Dark</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================== OBSIDIAN + BURGUNDY ARCHITECTURAL HERO ===================== -->
+  <section class="eq-hero">
+    <div class="eq-hero__bg" id="heroSky" aria-hidden="true"></div>
+    <div class="eq-hero__veil" aria-hidden="true"></div>
+    <div class="igs-wrap eq-hero__in">
+      <div class="eq-hero__main">
+        <div class="eq-kicker" data-i18n="hero.kicker">IGS PARTNERS · PUBLIC EQUITIES SLEEVE (~10% LIQUID ALLOCATION)</div>
+        <h1 class="eq-title" data-i18n="hero.title">퍼블릭 에쿼티 &amp; 펀더멘털 데스크</h1>
+        <p class="eq-desc" data-i18n="hero.desc">IGS Partners의 상장주식 리퀴드 슬리브(Fund I ~10% 모델 배분)입니다. 반도체·사이버보안·글로벌 플랫폼·소비재 핵심 커버리지 시세, 실적 캐탈리스트, 리서치 메모 및 AI 모의투자 펀드를 실시간으로 추적합니다.</p>
+        <div class="eq-hero__actions">
+          <a href="https://ingyu-song.github.io/igs-partners/" class="btn-burg" data-i18n="hero.ctaFund">IGS Partners 플랫폼 →</a>
+          <a href="https://ingyu-song.github.io/igs-research/" class="btn-ghost-w" target="_blank" rel="noopener" data-i18n="hero.ctaRes">IGS Research 아카이브 ↗</a>
+          <div class="sky-switch" role="group" aria-label="Backdrop">
+            <button type="button" class="sky-btn is-active" data-sky="seoul">01 · SEOUL</button>
+            <button type="button" class="sky-btn" data-sky="singapore">02 · SINGAPORE</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="eq-stats">
+        <div class="estat">
+          <b id="kpiCoverage">–</b>
+          <span data-i18n="kpi.coverage">커버리지 종목</span>
+        </div>
+        <div class="estat">
+          <b data-i18n="kpi.sleeveVal">100억 · 10%</b>
+          <span data-i18n="kpi.sleeveLbl">1호 펀드 리퀴드 슬리브</span>
+        </div>
+        <div class="estat">
+          <b id="kpiClaudeNav">–</b>
+          <span data-i18n="kpi.claudeLbl">AI 모의펀드 NAV</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== MAIN DESK SURFACE ===================== -->
+  <div class="desk-shell">
+    <nav class="tabs" role="tablist" aria-label="IGS Equities Desk Sections">
+      <button type="button" class="tab tab--active" data-tab="coverage" role="tab" aria-selected="true" data-i18n="tab.coverage">커버리지 &amp; 펄스</button>
+      <button type="button" class="tab" data-tab="memos" role="tab" aria-selected="false" data-i18n="tab.memos">리서치 메모</button>
+      <button type="button" class="tab" data-tab="claude" role="tab" aria-selected="false" data-i18n="tab.claude">AI 모의펀드 (Claude)</button>
+      <span class="tabs__sync" id="syncStamp">Syncing live data…</span>
+    </nav>
+
+    <!-- ===================== TAB 1: COVERAGE & PULSE ===================== -->
+    <section id="panel-coverage" class="panel panel--active" role="tabpanel">
+      <div class="panel__head">
+        <div>
+          <div class="panel__label" data-i18n="cov.label">Live Single-Name Universe · Synced from Desk Data</div>
+          <h2 class="panel__title" data-i18n="cov.title">커버리지 유니버스 &amp; 캐탈리스트</h2>
+        </div>
+        <div class="cov-controls">
+          <input type="search" id="covSearch" class="desk-input" placeholder="Search ticker or company…" aria-label="Filter coverage">
+          <div class="sort-group" role="group" aria-label="Sort coverage">
+            <button type="button" class="chip chip--active" data-sort="chg" data-i18n="sort.chg">등락률순</button>
+            <button type="button" class="chip" data-sort="earn" data-i18n="sort.earn">실적발표순</button>
+            <button type="button" class="chip" data-sort="ticker" data-i18n="sort.ticker">티커순</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="chips" id="themeFilters" role="group" aria-label="Theme filters"></div>
+
+      <div class="card card--accent">
+        <div class="card__head">
+          <div class="card__title-row">
+            <h3 class="card__title" data-i18n="cov.tableTitle">단일 종목 커버리지</h3>
+            <span class="pill-meta" id="covCount">–</span>
+          </div>
+          <span class="pill-meta" id="covUpdatedAt">–</span>
+        </div>
+        <div class="table-wrap">
+          <table class="eq-table">
+            <thead>
+              <tr>
+                <th data-i18n="col.company">종목명</th>
+                <th data-i18n="col.ticker">티커</th>
+                <th data-i18n="col.theme">테마</th>
+                <th class="num" data-i18n="col.price">현재가</th>
+                <th class="num" data-i18n="col.daily">전일대비</th>
+                <th class="num" data-i18n="col.earnings">다음 실적발표</th>
+              </tr>
+            </thead>
+            <tbody id="covBody">
+              <tr><td colspan="6" class="empty-row" data-i18n="loading">실시간 데이터를 불러오는 중입니다…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Two-Column Strip: Upcoming Catalysts + Theme Pulse -->
+      <div class="grid-2">
+        <div class="card card--burg">
+          <div class="card__head">
+            <h3 class="card__title" data-i18n="cat.title">다가오는 실적 캐탈리스트</h3>
+            <span class="pill-meta" id="catCount">–</span>
+          </div>
+          <div id="catalystList" class="cat-list"></div>
+        </div>
+
+        <div class="card">
+          <div class="card__head">
+            <h3 class="card__title" data-i18n="pulse.title">테마 · 섹터 펄스</h3>
+            <span class="pill-meta" data-i18n="pulse.sub">테마별 평균 전일대비</span>
+          </div>
+          <div id="pulseGrid" class="pulse-grid"></div>
+        </div>
+      </div>
+
+      <!-- Live News Feed (Global / KR Switcher) -->
+      <div class="card">
+        <div class="card__head">
+          <div class="card__title-row">
+            <h3 class="card__title" data-i18n="news.title">커버리지 최신 뉴스</h3>
+            <span class="pill-meta" id="newsUpdatedAt">–</span>
+          </div>
+          <div class="sort-group" role="group" aria-label="News region">
+            <button type="button" class="chip chip--active" data-news="global" data-i18n="news.global">글로벌 매체</button>
+            <button type="button" class="chip" data-news="kr" data-i18n="news.kr">국내 뉴스</button>
+          </div>
+        </div>
+        <div id="newsFeed" class="news-list"></div>
+      </div>
+    </section>
+
+    <!-- ===================== TAB 2: RESEARCH MEMOS ===================== -->
+    <section id="panel-memos" class="panel" role="tabpanel" hidden>
+      <div class="panel__head">
+        <div>
+          <div class="panel__label" data-i18n="memo.label">Single-Name &amp; Cross-Asset Coverage</div>
+          <h2 class="panel__title" data-i18n="memo.title">발간 종목 · 섹터 리서치 메모</h2>
+          <p class="panel__desc" data-i18n="memo.desc">IGS Equities의 단독 종목 메모와 IGS Research에 발간된 심층 리포트·밸류에이션 모델을 통합 제공합니다.</p>
+        </div>
+        <a href="https://ingyu-song.github.io/igs-research/" target="_blank" rel="noopener" class="btn-burg" data-i18n="memo.openAll">IGS Research 전체 보기 ↗</a>
+      </div>
+
+      <div class="memo-grid" id="memoGrid"></div>
+    </section>
+
+    <!-- ===================== TAB 3: AI PAPER FUND (CLAUDE) ===================== -->
+    <section id="panel-claude" class="panel" role="tabpanel" hidden>
+      <div class="panel__head">
+        <div>
+          <div class="panel__label" data-i18n="claude.label">Autonomous Monthly Fundamental Model Portfolio</div>
+          <h2 class="panel__title" data-i18n="claude.title">IGS AI 모의투자 펀드 (Claude)</h2>
+          <p class="panel__desc" id="claudeMetaDesc" data-i18n="claude.desc">매월 1회 펀더멘털 기준으로 종목을 점검하고 리밸런싱하는 자율 운용 모의 포트폴리오입니다.</p>
+        </div>
+        <span class="pill-meta" id="claudeAsOf">–</span>
+      </div>
+
+      <div class="kpi-grid-4">
+        <div class="kpi-tile kpi-tile--burg">
+          <span class="kpi-tile__lbl" data-i18n="claude.nav">현재 NAV (KRW)</span>
+          <b class="kpi-tile__val" id="clNav">–</b>
+        </div>
+        <div class="kpi-tile">
+          <span class="kpi-tile__lbl" data-i18n="claude.pnl">누적 손익 (순투입 대비)</span>
+          <b class="kpi-tile__val" id="clPnl">–</b>
+        </div>
+        <div class="kpi-tile">
+          <span class="kpi-tile__lbl" data-i18n="claude.cash">현금 비중</span>
+          <b class="kpi-tile__val" id="clCash">–</b>
+        </div>
+        <div class="kpi-tile">
+          <span class="kpi-tile__lbl" data-i18n="claude.count">보유 종목 수</span>
+          <b class="kpi-tile__val" id="clCount">–</b>
+        </div>
+      </div>
+
+      <div class="grid-2-uneven">
+        <div class="card card--burg">
+          <div class="card__head">
+            <h3 class="card__title" data-i18n="claude.navChart">자산 추이 (NAV Curve)</h3>
+            <span class="pill-meta" id="clStartInfo">–</span>
+          </div>
+          <div class="chart-box">
+            <canvas id="claudeValueChart"></canvas>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card__head">
+            <h3 class="card__title" data-i18n="claude.allocChart">자산 배분</h3>
+            <span class="pill-meta">KRW Mark-to-Market</span>
+          </div>
+          <div class="chart-box">
+            <canvas id="claudeAllocChart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card__head">
+          <h3 class="card__title" data-i18n="claude.holdings">보유 내역</h3>
+          <span class="pill-meta" data-i18n="claude.dailyMark">일일 종가 기준 시가평가</span>
+        </div>
+        <div class="table-wrap">
+          <table class="eq-table">
+            <thead>
+              <tr>
+                <th data-i18n="col.ticker">티커</th>
+                <th data-i18n="col.company">종목명</th>
+                <th class="num" data-i18n="col.shares">수량</th>
+                <th class="num" data-i18n="col.avg">평단</th>
+                <th class="num" data-i18n="col.price">현재가</th>
+                <th class="num" data-i18n="col.pnlPct">수익률</th>
+                <th class="num" data-i18n="col.valKrw">평가액 (KRW)</th>
+                <th class="num" data-i18n="col.weight">비중</th>
+              </tr>
+            </thead>
+            <tbody id="clHoldingsBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card__head">
+          <h3 class="card__title" data-i18n="claude.logTitle">월간 투자심의(IC) 의사결정 로그</h3>
+          <span class="pill-meta" data-i18n="claude.logSub">매월 1회 자동 실행</span>
+        </div>
+        <div id="clLog" class="ic-log"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ===================== UNIFIED OBSIDIAN FOOTER + DISCLOSURE ===================== -->
+  <footer class="igs-footer">
+    <div class="igs-wrap">
+      <div class="igs-footer__in">
+        <a href="https://ingyu-song.github.io/igs-partners/" class="igs-footer__brand">
+          <svg width="20" height="20" aria-hidden="true"><use href="#igsLogoMark"/></svg>
+          <span>IGS PARTNERS · PUBLIC EQUITIES</span>
+        </a>
+        <span data-i18n="footer.note">가상 모델 PE 펀드의 상장주식 슬리브(~10%) · 정보 제공 목적이며 투자 권유가 아닙니다</span>
+      </div>
+      <div class="igs-disclosure" role="note" aria-label="Important Disclosure">
+        <div class="igs-disclosure__title" data-i18n="disclosure.title">중요 고지사항 (IMPORTANT DISCLOSURE)</div>
+        <p class="igs-disclosure__body" data-i18n="disclosure.body">IGS Partners, IGS Research 및 IGS Equities는 교육, 투자 분석 연습 및 개인 포트폴리오 시연 목적으로 구축된 가상의 사모펀드(PE) 모델 펀드 및 리서치 플랫폼입니다. IGS Partners는 어떠한 관할권에서도 등록·인가된 법인, 자산운용사 또는 투자자문업자가 아니며, 외부 자금을 운용하거나 투자자를 모집하지 않습니다. 본 웹사이트에 수록된 커버리지, AI 모의펀드 수치 및 리서치는 정보 제공 및 시뮬레이션 목적이며, 어떠한 내용도 투자 권유, 자문 또는 금융상품 매매의 청약을 구성하지 않습니다.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="assets/js/app.js"></script>
+</body>
+</html>
