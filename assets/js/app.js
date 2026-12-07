@@ -10,15 +10,20 @@ const RESEARCH_FEED = 'https://ingyu-song.github.io/igs-research/reports.json';
 const I18N = {
   ko: {
     'parent.back': '← IGS Partners',
-    'hero.kicker': 'IGS PARTNERS · PUBLIC EQUITIES SLEEVE (~10% LIQUID ALLOCATION)',
+    'hero.kicker': 'IGS PARTNERS · PUBLIC EQUITIES DIVISION',
     'hero.title': '퍼블릭 에쿼티 & 펀더멘털 데스크',
-    'hero.desc': 'IGS Partners의 상장주식 리퀴드 슬리브(Fund I ~10% 모델 배분)입니다. 반도체·사이버보안·글로벌 플랫폼·소비재 핵심 커버리지 시세, 실적 캐탈리스트, 리서치 메모 및 AI 모의투자 펀드를 실시간으로 추적합니다.',
+    'hero.desc': 'IGS Partners 산하 상장주식 리퀴드 데스크의 대외 대시보드입니다. 실제 상장주식 운용 규모(AUM) 및 벤치마크 대비 성과, 핵심 단일 종목 커버리지, 실적 캐탈리스트, 리서치 메모와 AI 모의펀드를 실시간으로 연동해 보여줍니다.',
     'hero.ctaFund': 'IGS Partners 플랫폼 →',
     'hero.ctaRes': 'IGS Research 아카이브 ↗',
+    'kpi.fundAum': '실제 상장주식 AUM',
     'kpi.coverage': '커버리지 종목',
-    'kpi.sleeveVal': '100억 · 10%',
-    'kpi.sleeveLbl': '1호 펀드 리퀴드 슬리브',
     'kpi.claudeLbl': 'AI 모의펀드 NAV',
+    'book.title': '상장주식 운용 현황 (실시간 집계)',
+    'book.aum': '운용 규모 (AUM)',
+    'book.ret': '누적 수익률',
+    'book.daily': '전일 대비',
+    'book.cash': '현금 비중',
+    'bench.title': '벤치마크 비교 (KRW 환산)',
     'tab.coverage': '커버리지 & 펄스',
     'tab.memos': '리서치 메모',
     'tab.claude': 'AI 모의펀드 (Claude)',
@@ -76,15 +81,20 @@ const I18N = {
   },
   en: {
     'parent.back': '← IGS Partners',
-    'hero.kicker': 'IGS PARTNERS · PUBLIC EQUITIES SLEEVE (~10% LIQUID ALLOCATION)',
+    'hero.kicker': 'IGS PARTNERS · PUBLIC EQUITIES DIVISION',
     'hero.title': 'Public Equities & Fundamental Desk',
-    'hero.desc': 'Liquid equity sleeve of IGS Partners (~₩10B Fund I model allocation). Live single-name coverage across semiconductors, cybersecurity, global platforms & consumer leaders, paired with earnings catalysts, research memos, and an autonomous AI paper fund.',
+    'hero.desc': 'Front-facing equities dashboard of IGS Partners. Live-synced with our actual public equities AUM, benchmark performance, single-name coverage across semiconductors, cybersecurity & global platforms, earnings catalysts, research memos, and the AI paper fund.',
     'hero.ctaFund': 'Open IGS Partners →',
     'hero.ctaRes': 'IGS Research Archive ↗',
+    'kpi.fundAum': 'Live Equities AUM',
     'kpi.coverage': 'Active Coverage',
-    'kpi.sleeveVal': '₩10B · 10%',
-    'kpi.sleeveLbl': 'Fund I Liquid Sleeve',
     'kpi.claudeLbl': 'AI Paper Fund NAV',
+    'book.title': 'Live Equities Book (Aggregate)',
+    'book.aum': 'Total AUM',
+    'book.ret': 'Cumulative Return',
+    'book.daily': '1D Move',
+    'book.cash': 'Cash Weight',
+    'bench.title': 'Benchmark Comparison (KRW)',
     'tab.coverage': 'Coverage & Pulse',
     'tab.memos': 'Research Memos',
     'tab.claude': 'AI Paper Fund (Claude)',
@@ -142,15 +152,20 @@ const I18N = {
   },
   zh: {
     'parent.back': '← IGS Partners',
-    'hero.kicker': 'IGS PARTNERS · 二级市场股票配置 (一期基金 ~10% 流动性组合)',
+    'hero.kicker': 'IGS PARTNERS · 二级市场股票研究部',
     'hero.title': '二级市场股票与基本面研究台',
-    'hero.desc': 'IGS Partners 旗下二级市场股票流动性配置（约 100 亿韩元模型额度），实时跟踪半导体、网络安全、全球平台与消费龙头行情、财报催化日历、深度备忘录与 Claude AI 模拟组合。',
+    'hero.desc': 'IGS Partners 旗下二级市场股票业务对外仪表盘，实时同步真实二级股票组合规模（AUM）与基准表现、核心个股覆盖、财报催化日历、深度备忘录及 Claude AI 模拟组合。',
     'hero.ctaFund': '进入 IGS Partners →',
     'hero.ctaRes': 'IGS Research 档案库 ↗',
+    'kpi.fundAum': '实盘股票 AUM',
     'kpi.coverage': '覆盖标的数',
-    'kpi.sleeveVal': '100亿 · 10%',
-    'kpi.sleeveLbl': '一期流动性配置',
     'kpi.claudeLbl': 'AI 模拟基金净值',
+    'book.title': '二级股票实盘概览 (实时汇总)',
+    'book.aum': '管理规模 (AUM)',
+    'book.ret': '累计收益率',
+    'book.daily': '日涨跌幅',
+    'book.cash': '现金占比',
+    'bench.title': '基准指数对比 (韩元计价)',
     'tab.coverage': '覆盖与脉冲',
     'tab.memos': '研究备忘录',
     'tab.claude': 'AI 模拟基金 (Claude)',
@@ -217,7 +232,7 @@ const STANDALONE_MEMOS = [
     title: 'CoreWeave Credit Shock — Neocloud Leverage & GPU Depreciation',
     subtitle: 'Debt covenants, GPU useful-life mismatch & hyperscaler spillover',
     summary: 'Standalone credit-equity analysis examining CoreWeave capital structure stress, collateralized GPU debt mechanics, and second-order impacts across AI infrastructure equities.',
-    url: `${STOCK_BASE}/report/coreweave-credit-shock-2026-10-27.html`
+    url: './report/coreweave-credit-shock-2026-10-27.html'
   },
   {
     type: '3rd Place · Stock Pitch',
@@ -244,6 +259,8 @@ try {
 } catch {}
 
 const state = {
+  summary: null,
+  benchmarks: null,
   coverage: null,
   themes: {},
   tickerToTheme: {},
@@ -284,8 +301,50 @@ function fmtKRW(val) {
 
 function fmtCompactKRW(val) {
   if (val == null || isNaN(val)) return '–';
+  if (LANG === 'ko') {
+    if (Math.abs(val) >= 100_000_000) return `${(val / 100_000_000).toFixed(2)}억`;
+    return `${Math.round(val / 10_000).toLocaleString('en-US')}만원`;
+  }
   const m = val / 1_000_000;
   return `₩${m.toFixed(1)}M`;
+}
+
+function renderBookAndBenchmarks() {
+  const s = state.summary;
+  if (s && s.totalAUM != null) {
+    $('#kpiFundAum').textContent = fmtCompactKRW(s.totalAUM);
+    $('#bookAum').textContent = fmtCompactKRW(s.totalAUM);
+    $('#bookPosBadge').textContent = `${s.positionsCount || 0} positions`;
+    $('#bookUpdatedAt').textContent = `Updated ${s.updatedAt || '–'}`;
+
+    const retEl = $('#bookRet');
+    retEl.textContent = `${s.pnlPct >= 0 ? '+' : ''}${Number(s.pnlPct).toFixed(2)}%`;
+    retEl.className = s.pnlPct > 0 ? 'num-gain' : s.pnlPct < 0 ? 'num-loss' : '';
+
+    const dayEl = $('#bookDaily');
+    dayEl.textContent = `${s.dailyPct >= 0 ? '+' : ''}${Number(s.dailyPct).toFixed(2)}%`;
+    dayEl.className = s.dailyPct > 0 ? 'num-gain' : s.dailyPct < 0 ? 'num-loss' : '';
+
+    $('#bookCash').textContent = `${Number(s.cashPct).toFixed(1)}%`;
+  } else {
+    $('#kpiFundAum').textContent = 'Syncing…';
+    $('#bookAum').textContent = 'Syncing…';
+  }
+
+  const b = state.benchmarks;
+  if (b && Array.isArray(b.items)) {
+    $('#benchSince').textContent = `Since ${b.startDate || '–'}`;
+    $('#benchGrid').innerHTML = b.items.map(it => {
+      const krwPct = Number(it.returnPctKRW);
+      const locPct = Number(it.returnPct);
+      const cls = krwPct > 0 ? 'num-gain' : krwPct < 0 ? 'num-loss' : '';
+      return `<div class="bench-tile">
+        <span class="bench-tile__name">${esc(it.name)}</span>
+        <span class="bench-tile__val ${cls}">${krwPct >= 0 ? '+' : ''}${krwPct.toFixed(1)}%</span>
+        <span class="bench-tile__sub">Local ${locPct >= 0 ? '+' : ''}${locPct.toFixed(1)}%</span>
+      </div>`;
+    }).join('');
+  }
 }
 
 function applyTheme() {
@@ -642,6 +701,7 @@ function renderClaudeCharts(p) {
 }
 
 function renderAll() {
+  renderBookAndBenchmarks();
   renderCoverage();
   renderNews();
   renderMemos();
@@ -699,7 +759,9 @@ async function boot() {
   applyTheme();
   applyLang();
 
-  const [cov, themes, newsG, newsK, claude, reps] = await Promise.allSettled([
+  const [sum, bench, cov, themes, newsG, newsK, claude, reps] = await Promise.allSettled([
+    fetchJson(`${STOCK_BASE}/data/public-summary.json`),
+    fetchJson(`${STOCK_BASE}/data/benchmarks.json`),
     fetchJson(`${STOCK_BASE}/data/coverage.json`),
     fetchJson(`${STOCK_BASE}/data/themes.json`),
     fetchJson(`${STOCK_BASE}/data/news_global.json`),
@@ -708,6 +770,8 @@ async function boot() {
     fetchJson(RESEARCH_FEED)
   ]);
 
+  if (sum.status === 'fulfilled') state.summary = sum.value;
+  if (bench.status === 'fulfilled') state.benchmarks = bench.value;
   if (themes.status === 'fulfilled') buildThemeIndex(themes.value);
   if (cov.status === 'fulfilled') state.coverage = cov.value;
   if (newsG.status === 'fulfilled') state.newsGlobal = newsG.value;

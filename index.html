@@ -54,9 +54,9 @@
     <div class="eq-hero__veil" aria-hidden="true"></div>
     <div class="igs-wrap eq-hero__in">
       <div class="eq-hero__main">
-        <div class="eq-kicker" data-i18n="hero.kicker">IGS PARTNERS · PUBLIC EQUITIES SLEEVE (~10% LIQUID ALLOCATION)</div>
+        <div class="eq-kicker" data-i18n="hero.kicker">IGS PARTNERS · PUBLIC EQUITIES DIVISION</div>
         <h1 class="eq-title" data-i18n="hero.title">퍼블릭 에쿼티 &amp; 펀더멘털 데스크</h1>
-        <p class="eq-desc" data-i18n="hero.desc">IGS Partners의 상장주식 리퀴드 슬리브(Fund I ~10% 모델 배분)입니다. 반도체·사이버보안·글로벌 플랫폼·소비재 핵심 커버리지 시세, 실적 캐탈리스트, 리서치 메모 및 AI 모의투자 펀드를 실시간으로 추적합니다.</p>
+        <p class="eq-desc" data-i18n="hero.desc">IGS Partners 산하 상장주식 리퀴드 데스크의 대외 대시보드입니다. 실제 상장주식 운용 규모(AUM) 및 벤치마크 대비 성과, 핵심 단일 종목 커버리지, 실적 캐탈리스트, 리서치 메모와 AI 모의펀드를 실시간으로 연동해 보여줍니다.</p>
         <div class="eq-hero__actions">
           <a href="https://ingyu-song.github.io/igs-partners/" class="btn-burg" data-i18n="hero.ctaFund">IGS Partners 플랫폼 →</a>
           <a href="https://ingyu-song.github.io/igs-research/" class="btn-ghost-w" target="_blank" rel="noopener" data-i18n="hero.ctaRes">IGS Research 아카이브 ↗</a>
@@ -68,13 +68,13 @@
       </div>
 
       <div class="eq-stats">
+        <div class="estat estat--hi">
+          <b id="kpiFundAum">–</b>
+          <span data-i18n="kpi.fundAum">실제 상장주식 AUM</span>
+        </div>
         <div class="estat">
           <b id="kpiCoverage">–</b>
           <span data-i18n="kpi.coverage">커버리지 종목</span>
-        </div>
-        <div class="estat">
-          <b data-i18n="kpi.sleeveVal">100억 · 10%</b>
-          <span data-i18n="kpi.sleeveLbl">1호 펀드 리퀴드 슬리브</span>
         </div>
         <div class="estat">
           <b id="kpiClaudeNav">–</b>
@@ -95,6 +95,45 @@
 
     <!-- ===================== TAB 1: COVERAGE & PULSE ===================== -->
     <section id="panel-coverage" class="panel panel--active" role="tabpanel">
+      <!-- Live Actual Equities Book Aggregate Snapshot + Benchmarks -->
+      <div class="book-strip" id="bookStrip">
+        <div class="card card--burg">
+          <div class="card__head">
+            <div class="card__title-row">
+              <h3 class="card__title" data-i18n="book.title">상장주식 운용 현황 (실시간 집계)</h3>
+              <span class="pill-meta" id="bookPosBadge">–</span>
+            </div>
+            <span class="pill-meta" id="bookUpdatedAt">–</span>
+          </div>
+          <div class="book-metrics">
+            <div class="bmetric">
+              <span data-i18n="book.aum">운용 규모 (AUM)</span>
+              <b id="bookAum">–</b>
+            </div>
+            <div class="bmetric">
+              <span data-i18n="book.ret">누적 수익률</span>
+              <b id="bookRet">–</b>
+            </div>
+            <div class="bmetric">
+              <span data-i18n="book.daily">전일 대비</span>
+              <b id="bookDaily">–</b>
+            </div>
+            <div class="bmetric">
+              <span data-i18n="book.cash">현금 비중</span>
+              <b id="bookCash">–</b>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card__head">
+            <h3 class="card__title" data-i18n="bench.title">벤치마크 비교 (KRW 환산)</h3>
+            <span class="pill-meta" id="benchSince">–</span>
+          </div>
+          <div class="bench-grid" id="benchGrid"></div>
+        </div>
+      </div>
+
       <div class="panel__head">
         <div>
           <div class="panel__label" data-i18n="cov.label">Live Single-Name Universe · Synced from Desk Data</div>

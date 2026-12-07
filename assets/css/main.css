@@ -260,6 +260,7 @@ button { font: inherit; cursor: pointer; }
   gap: 12px;
 }
 .estat b { font: 400 26px/1 var(--serif); color: #FFFFFF; }
+.estat--hi { border-color: rgba(180, 56, 85, 0.72); background: linear-gradient(135deg, rgba(152, 27, 57, 0.50), rgba(10, 10, 10, 0.82)); }
 .estat span { font-size: 11px; letter-spacing: 0.10em; text-transform: uppercase; color: rgba(255, 255, 255, 0.66); text-align: right; }
 
 /* ==========================================================================
@@ -433,6 +434,32 @@ button { font: inherit; cursor: pointer; }
 .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
 .grid-2-uneven { display: grid; grid-template-columns: 1.4fr 1fr; gap: 18px; }
 
+/* Live Equities Book Snapshot + Benchmarks */
+.book-strip { display: grid; grid-template-columns: 1.35fr 1fr; gap: 18px; }
+.book-metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.bmetric {
+  border: 1px solid var(--line);
+  background: var(--bg-soft);
+  padding: 12px 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.bmetric span { font-size: 10.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--mute); }
+.bmetric b { font: 500 21px/1.15 var(--serif); color: var(--ink); }
+.bench-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.bench-tile {
+  border: 1px solid var(--line);
+  background: var(--bg-soft);
+  padding: 12px 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.bench-tile__name { font-size: 11px; font-weight: 600; color: var(--ink); }
+.bench-tile__val { font: 500 21px/1.1 var(--serif); }
+.bench-tile__sub { font: 400 10.5px var(--mono); color: var(--mute); }
+
 /* Catalysts */
 .cat-list { display: flex; flex-direction: column; }
 .cat-row {
@@ -585,7 +612,8 @@ button { font: inherit; cursor: pointer; }
 .igs-disclosure__body { margin: 0; font-size: 11px; line-height: 1.65; color: rgba(255, 255, 255, 0.48); max-width: 112ch; }
 
 @media (max-width: 860px) {
-  .eq-hero__in, .grid-2, .grid-2-uneven { grid-template-columns: 1fr; }
+  .eq-hero__in, .grid-2, .grid-2-uneven, .book-strip { grid-template-columns: 1fr; }
+  .book-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .eq-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .estat { flex-direction: column; gap: 4px; }
   .estat span { text-align: left; }

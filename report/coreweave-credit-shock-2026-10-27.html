@@ -1,0 +1,263 @@
+<title>코어위브 크레딧 쇼크</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+KR:wght@400;600&family=Noto+Serif+KR:wght@700&display=swap">
+<style>
+/* Layout: one reading column (~68ch), wide tables scroll in their own box; a bond-desk feel: cool neutrals, red = credit stress */
+:root{
+  --bg:#f5f6f8; --surface:#ffffff; --ink:#16202b; --muted:#5a6573; --rule:#d8dde4;
+  --accent:#1f5f8b; --stress:#b4372f; --warn:#9a6210; --calm:#2f7552; --chip:#eef1f5;
+  --f-display:"Noto Serif KR","Apple SD Gothic Neo",serif;
+  --f-body:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0f141a; --surface:#161d26; --ink:#e6ebf1; --muted:#9aa6b4; --rule:#2a3441;
+  --accent:#6aa7d6; --stress:#e3786e; --warn:#d9a24a; --calm:#7cc29c; --chip:#1d2632; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f141a; --surface:#161d26; --ink:#e6ebf1; --muted:#9aa6b4; --rule:#2a3441;
+  --accent:#6aa7d6; --stress:#e3786e; --warn:#d9a24a; --calm:#7cc29c; --chip:#1d2632; color-scheme:dark}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15.5px;line-height:1.7}
+.wrap{max-width:860px;margin:0 auto;padding-block:40px 72px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:36px}
+header{display:flex;flex-direction:column;gap:10px;border-bottom:1px solid var(--rule);padding-bottom:22px}
+.eyebrow{font-family:var(--f-mono);font-size:12px;letter-spacing:.06em;color:var(--muted);text-transform:uppercase}
+h1{font-family:var(--f-display);font-size:clamp(28px,5vw,40px);line-height:1.25;margin:0;text-wrap:balance}
+h2{font-size:20px;margin:0;text-wrap:balance;display:flex;gap:10px;align-items:baseline}
+h2 .n{font-family:var(--f-mono);font-size:13px;color:var(--accent);font-weight:500}
+h3{font-size:16px;margin:8px 0 0}
+section{display:flex;flex-direction:column;gap:14px;min-width:0}
+p{margin:0;max-width:68ch}
+ul{margin:0;padding-left:1.2em;max-width:70ch;display:flex;flex-direction:column;gap:6px}
+.lede{background:var(--surface);border:1px solid var(--rule);border-left:4px solid var(--stress);padding:18px 20px;display:flex;flex-direction:column;gap:10px}
+.lede p{max-width:none}
+.meta{font-size:13px;color:var(--muted)}
+.tbl{overflow-x:auto;border:1px solid var(--rule);background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:14px;min-width:560px}
+th,td{padding:8px 12px;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top}
+th{font-size:12px;font-weight:600;color:var(--muted);letter-spacing:.03em;background:var(--chip)}
+tr:last-child td{border-bottom:0}
+td.num,th.num{text-align:right;font-family:var(--f-mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+.neg{color:var(--stress)} .pos{color:var(--calm)}
+.tag{display:inline-block;font-family:var(--f-mono);font-size:11px;padding:1px 7px;border-radius:3px;background:var(--chip);color:var(--muted);white-space:nowrap}
+.tag.t0{color:var(--calm)} .tag.t1{color:var(--accent)} .tag.t3{color:var(--warn)} .tag.inf{color:var(--stress)}
+.verdict{font-weight:600}
+.chart{background:var(--surface);border:1px solid var(--rule);padding:14px 12px 8px;overflow-x:auto}
+.chart svg{display:block;width:100%;min-width:520px;height:auto}
+.chart text{font-family:var(--f-mono);font-size:12px;fill:var(--muted)}
+.chart .tk{fill:var(--ink);font-weight:500}
+.chart .grid{stroke:var(--rule);stroke-width:1}
+.chart .zero{stroke:var(--muted);stroke-width:1}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{width:10px;height:10px;display:inline-block}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.card{background:var(--surface);border:1px solid var(--rule);padding:14px 16px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.card .k{font-family:var(--f-mono);font-size:12px;color:var(--muted)}
+.card .v{font-family:var(--f-mono);font-size:22px;font-variant-numeric:tabular-nums}
+code{font-family:var(--f-mono);font-size:13px;background:var(--chip);padding:0 4px}
+a{color:var(--accent)} a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.src{font-size:13px;color:var(--muted)} .src ul{gap:3px}
+</style>
+
+<div class="wrap">
+<header>
+  <div class="eyebrow">Macro lens · 기관 관점 · as of 2026-10-27 (미국 종가 10/26, KRX 10/26)</div>
+  <h1>코어위브 크레딧 쇼크</h1>
+  <p class="meta">시계: 수 주~3개월(포지셔닝·신용·실적 시즌). 숫자 옆 태그는 출처 등급입니다. <span class="tag t0">T0</span> 거래소·FRED·yfinance 원자료, <span class="tag t1">T1</span> 공시·지수 방법론, <span class="tag t3">T3</span> 언론·셀사이드 전언, <span class="tag inf">추정</span> 제 추론.</p>
+</header>
+
+<div class="lede">
+  <p><b>결론.</b> AI 수요가 꺾여서 생긴 일이 아닙니다. 빚으로 데이터센터를 짓는 쪽의 조달 비용이 다시 매겨진 사건이고, 주식보다 채권이 먼저 깨졌습니다. 코어위브 2031·2032년물 회사채 금리가 15%를 넘었고 <span class="tag t3">T3</span>, 주가는 10월에만 −36.7% 빠졌습니다 <span class="tag t0">T0</span>.</p>
+  <p><b>누가 파나.</b> 지수 리밸런싱 같은 강제 매도는 아직 없습니다. 공매도 증가, 창업자 매도, 테크 전문 액티브 펀드 이탈, 서학개미 손절이 주도했습니다. 국민연금은 코어위브에서는 무관한 규모이고, 한국에서는 외국인의 KOSPI 매도를 가속시킨 촉매였는데 연기금은 받쳐주지 않았습니다.</p>
+  <p><b>섹터냐 종목이냐.</b> 둘 다 아니고 “조달 방식” 순으로 줄을 섰습니다. 네오클라우드 −35~38%, 빚으로 capex를 늘리는 META·GOOGL·ORCL −8~13%, 현금으로 짓는 MSFT·AMZN은 보합입니다.</p>
+  <p><b>내 포트폴리오.</b> 코어위브 직접 노출은 없고 나스닥 ETF를 통한 간접 노출은 약 ₩5천 원입니다. 실제로 맞는 경로는 두 개입니다. 하나는 외국인 KOSPI 매도로, 한화에어로가 10월 −22%입니다. 다른 하나는 AI capex 재평가로, 나스닥 ETF와 GOOGL이 해당합니다. 현금 29%가 완충 역할을 합니다.</p>
+</div>
+
+<section>
+  <h2><span class="n">1</span>무슨 일이 있었나</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>날짜</th><th>사건</th><th>출처</th></tr></thead>
+    <tbody>
+      <tr><td class="num">10/14</td><td>CRWV $77.81 → $65.78 (−15.5%). 회사채 금리 15% 근접, 금리 인상 우려가 겹침</td><td><span class="tag t0">T0</span> <span class="tag t3">T3</span></td></tr>
+      <tr><td class="num">10/15</td><td>장중 $60.36, 2025년 5월 이후 최저. 2031년물 수익률 16% 상회, 5년 CDS 1,000bp 돌파(사상 최고)</td><td><span class="tag t3">T3</span></td></tr>
+      <tr><td class="num">10/16</td><td>$61.39 마감, 주간 −21.1%. 11개월 만에 최악의 한 주</td><td><span class="tag t0">T0</span></td></tr>
+      <tr><td class="num">10/19–20</td><td>골드만 매수 상향(목표가 $106), JPM “부채 우려 과도”. 바클레이즈 “코어위브가 지출을 전부 멈춰도 2027년 AI capex의 4~5%($20B)”</td><td><span class="tag t3">T3</span> CLM-20261019-cahier_de_market-11045-1, CLM-20261020-cahier_de_market-11060-1</td></tr>
+      <tr><td class="num">10/21–23</td><td>창업자 3인 IPO 이후 약 $3.3B 매도(2026년 $2.4B) 보도. 모건스탠리 목표가 $99 → $70(“자금조달 불확실성”). 10/22 −10.1%</td><td><span class="tag t3">T3</span> <span class="tag t0">T0</span></td></tr>
+      <tr><td class="num">10/26</td><td>$55.19. “데이터센터 확장 지연” 보도가 돌았으나 원출처 미확인</td><td><span class="tag t3">T3·미확인</span></td></tr>
+    </tbody>
+  </table></div>
+  <p class="meta">배경: 네오클라우드의 GPU 임대료는 하이퍼스케일러의 40% 수준이고, 높은 capex에 비해 현금 창출이 약합니다(CLM-20261015-samsung_macro_jung-2165-1). 회사채는 쿠폰 9.6%짜리가 액면 대비 약 20% 할인에 거래됩니다(CLM-20261018-cahier_de_market-11023-2). 둘 다 텔레그램 릴레이라 원문은 확인하지 못했습니다.</p>
+</section>
+
+<section>
+  <h2><span class="n">2</span>누가 팔고 있나</h2>
+  <h3>미국 쪽: 코어위브 주식과 채권</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>주체</th><th>증거</th><th>읽기</th></tr></thead>
+    <tbody>
+      <tr><td>공매도</td><td>9/30 기준 5,995만 주(유통주식의 19.2%) <span class="tag t0">T0</span> → 10/22 6,850만 주, 10월에 +800만 주로 7월 이후 최대 <span class="tag t3">T3 S3</span></td><td class="verdict">주도 세력. 하락에 베팅이 늘었음</td></tr>
+      <tr><td>내부자</td><td>창업자 3인 IPO 이후 ~$3.3B 매도, 대부분 10b5-1 계획 매도 <span class="tag t3">T3</span></td><td>계획 매도라 정보 신호는 약하지만, 공급(물량) 부담은 꾸준함</td></tr>
+      <tr><td>액티브 기관</td><td>“일부 테크 전문 펀드가 올해 빠져나감” <span class="tag t3">T3 S3</span>. 3분기 13F는 11/16 전후 공개 예정이고, 10월 매도는 내년 2월 13F에서야 보임</td><td>확인 불가. 지금은 추정만 가능</td></tr>
+      <tr><td>패시브</td><td>지분의 절반 가까이 보유 <span class="tag t3">T3 S3</span>. 6/22 나스닥100 편입 이후 구조적 보유자 <span class="tag t1">T1</span></td><td class="verdict">팔지 않음. 3장 참고</td></tr>
+      <tr><td>서학개미</td><td>지난주 CRWV $6,805만, 디지털오션 $5,465만, 네비우스 $5,029만 순매도 <span class="tag t3">T3 머니투데이</span></td><td>손절 주체. 같은 기간 반도체 3배 레버리지 ETF는 계속 매수</td></tr>
+      <tr><td>국민연금</td><td>13F 6/30 기준 CRWV 524,854주($52.2M). 미국 13F 장부의 0.034%이며, 1분기 40,540주에서 늘었음 <span class="tag t1">T1 SEC</span></td><td>편입 시점과 맞물린 패시브성 보유. 매도 주체로서는 의미 없음. 반면 NVDA는 6.56%로 큼</td></tr>
+      <tr><td>하이일드 채권 자금</td><td>JNK 15거래일 −$4.6억 유출 <span class="tag t0">T0</span>. CCC 스프레드 11.79 → 13.56%p(+177bp), HY 전체 3.12 → 3.38(+26bp), IG 0.84 → 0.91(+7bp) <span class="tag t0">FRED 10/23</span></td><td class="verdict">신용 스트레스는 저등급에 몰림. IG(하이퍼스케일러 채권)까지는 번지지 않음</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>한국 쪽: KOSPI로 번진 경로 (최근 15거래일, 10/26까지, 억 원)</h3>
+  <div class="grid2">
+    <div class="card"><div class="k">외국인</div><div class="v neg">−217,703</div><div class="meta">10/13 −5.2조, 10/15 −4.7조(CRWV 폭락 다음 한국장). 10/16·19·21은 순매수 전환</div></div>
+    <div class="card"><div class="k">연기금 등</div><div class="v">+698</div><div class="meta">사실상 0. 하락장 받침 역할 없음</div></div>
+    <div class="card"><div class="k">개인</div><div class="v pos">+114,463</div><div class="meta">외국인 물량을 개인이 받음</div></div>
+    <div class="card"><div class="k">기타법인</div><div class="v pos">+90,661</div><div class="meta">하루 0.4~1.7조씩 꾸준. 삼전·닉스 자사주 매입으로 추정되며, 매입 마무리 보도 있음 <span class="tag t3">T3</span></div></div>
+  </div>
+  <p class="meta"><span class="tag t0">T0</span> KRX 투자자별 매매(Naver 릴레이), <code>project-axe/market/flows/kr_investor_daily.csv</code>.</p>
+  <ul>
+    <li><b>코어위브는 촉매였지 원인은 아닙니다.</b> 외국인 KOSPI 순매도는 5월부터 이어졌습니다. 15일 누적 최대는 5월의 −57.7조이고, 이번은 −21.8조입니다. 레버리지 랠리 뒤에 외국인 매도가 기계적으로 커지는 패턴의 연장선입니다(playbook).</li>
+    <li><b>국민연금이 받쳐주지 않는 이유.</b> 연기금이 하락장에서 사는 건 국내주식 비중이 목표보다 <i>낮을</i> 때뿐입니다. 지금 비중은 약 21~23%로 추정되고, 5월에 올린 목표 20.8%보다 높습니다. 확대된 밴드 안이라 강제 매수도 강제 매도도 없습니다. <span class="tag inf">추정, KB INST-nps</span> 정치적 논란(리밸런싱 유예, 국정조사 요구)은 있지만 연말 밴드 재검토 전까지 규칙은 그대로입니다.</li>
+  </ul>
+</section>
+
+<section>
+  <h2><span class="n">3</span>리밸런싱 영향</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>메커니즘</th><th>지금 상태</th><th>판정</th></tr></thead>
+    <tbody>
+      <tr><td>나스닥100 정기 변경(12월)</td><td>순위는 비상장 B주까지 포함한 전체 시총으로, 11월 마지막 거래일 기준으로 매깁니다. 101~125위라도 직전 정기 변경 이후 편입된 종목은 유지됩니다 <span class="tag t1">T1 방법론 2026-04</span>. CRWV 전체 시총은 약 $30.4B로, 부분 표본에서 약 107위입니다 <span class="tag t0">T0</span> <span class="tag inf">표본 한계</span></td><td class="verdict">12월 편출은 기본 시나리오 아님</td></tr>
+      <tr><td>나스닥100 분기 퇴출 규칙</td><td>125위 밖이면 3·6·9월 리밸런싱 때 퇴출됩니다. 지수 비중이 약 0.07%라 퇴출되더라도 추적 자금의 매도는 수억 달러 수준이고, CRWV의 10월 일평균 거래대금 $3.9B보다 작습니다 <span class="tag inf">추정</span></td><td>꼬리 위험. 시총이 125위 경계 아래로 더 빠질 때만 해당</td></tr>
+      <tr><td>S&amp;P 500</td><td>미편입. GAAP 흑자 요건 때문에 순손실 기업은 편입 대상이 아닙니다</td><td>해당 없음</td></tr>
+      <tr><td>국민연금</td><td>CRWV는 무시할 규모이고, 국내주식은 밴드 안</td><td>강제 흐름 없음</td></tr>
+      <tr><td>월말 연기금 리밸런싱(미국)</td><td>10월 S&amp;P 500이 +0.4%로 주식·채권 괴리가 작음</td><td>미미</td></tr>
+    </tbody>
+  </table></div>
+  <p><b>정리:</b> 이번 하락은 누가 “팔아야 해서” 판 게 아닙니다. 재량 매도, 공매도, 크레딧 재평가가 만든 하락입니다. 강제 매도라면 날짜가 정해진 이벤트 뒤에 끝나지만, 재량 매도는 자금조달 뉴스(실적, 차환, 신규 계약)가 나와야 끝납니다.</p>
+</section>
+
+<section>
+  <h2><span class="n">4</span>하이퍼스케일러 섹터 전체인가, 종목 이슈인가</h2>
+  <div class="chart" role="img" aria-label="9월 30일부터 10월 26일까지 수익률 막대그래프">
+    <svg viewBox="0 0 640 410" xmlns="http://www.w3.org/2000/svg">
+      <line class="grid" x1="130" y1="22" x2="130" y2="400"/><line class="grid" x1="230" y1="22" x2="230" y2="400"/><line class="grid" x1="330" y1="22" x2="330" y2="400"/><line class="grid" x1="430" y1="22" x2="430" y2="400"/><line class="zero" x1="530" y1="22" x2="530" y2="400"/><line class="grid" x1="630" y1="22" x2="630" y2="400"/>
+      <text x="130" y="14" text-anchor="middle">−40%</text><text x="230" y="14" text-anchor="middle">−30%</text><text x="330" y="14" text-anchor="middle">−20%</text><text x="430" y="14" text-anchor="middle">−10%</text><text x="530" y="14" text-anchor="middle">0</text><text x="628" y="14" text-anchor="end">+10%</text>
+      <g>
+        <text class="tk" x="6" y="43">IREN</text><rect x="152" y="30" width="378" height="16" fill="var(--stress)"/><text x="146" y="43" text-anchor="end">−37.8</text>
+        <text class="tk" x="6" y="69">CRWV</text><rect x="163" y="56" width="367" height="16" fill="var(--stress)"/><text x="157" y="69" text-anchor="end">−36.7</text>
+        <text class="tk" x="6" y="95">NBIS</text><rect x="180" y="82" width="350" height="16" fill="var(--stress)"/><text x="174" y="95" text-anchor="end">−35.0</text>
+        <text class="tk" x="6" y="121">VRT</text><rect x="358" y="108" width="172" height="16" fill="var(--warn)"/><text x="352" y="121" text-anchor="end">−17.2</text>
+        <text class="tk" x="6" y="147">META</text><rect x="400" y="134" width="130" height="16" fill="var(--warn)"/><text x="394" y="147" text-anchor="end">−13.0</text>
+        <text class="tk" x="6" y="173">SMH</text><rect x="419" y="160" width="111" height="16" fill="var(--muted)"/><text x="413" y="173" text-anchor="end">−11.1</text>
+        <text class="tk" x="6" y="199">GOOGL</text><rect x="451" y="186" width="79" height="16" fill="var(--warn)"/><text x="445" y="199" text-anchor="end">−7.9</text>
+        <text class="tk" x="6" y="225">ORCL</text><rect x="452" y="212" width="78" height="16" fill="var(--warn)"/><text x="446" y="225" text-anchor="end">−7.8</text>
+        <text class="tk" x="6" y="251">AVGO</text><rect x="467" y="238" width="63" height="16" fill="var(--muted)"/><text x="461" y="251" text-anchor="end">−6.3</text>
+        <text class="tk" x="6" y="277">NVDA</text><rect x="476" y="264" width="54" height="16" fill="var(--muted)"/><text x="470" y="277" text-anchor="end">−5.4</text>
+        <text class="tk" x="6" y="303">QQQ</text><rect x="493" y="290" width="37" height="16" fill="var(--rule)"/><text x="487" y="303" text-anchor="end">−3.7</text>
+        <text class="tk" x="6" y="329">AMZN</text><rect x="529" y="316" width="1" height="16" fill="var(--calm)"/><text x="536" y="329">0.0</text>
+        <text class="tk" x="6" y="355">SPY</text><rect x="530" y="342" width="4" height="16" fill="var(--rule)"/><text x="540" y="355">+0.4</text>
+        <text class="tk" x="6" y="381">MSFT</text><rect x="530" y="368" width="38" height="16" fill="var(--calm)"/><text x="574" y="381">+3.8</text>
+      </g>
+    </svg>
+  </div>
+  <div class="legend">
+    <span><i class="sw" style="background:var(--stress)"></i>네오클라우드(부채 조달, 고객 집중)</span>
+    <span><i class="sw" style="background:var(--warn)"></i>capex를 빚으로 늘리는 쪽·인프라 장비</span>
+    <span><i class="sw" style="background:var(--muted)"></i>칩 공급사</span>
+    <span><i class="sw" style="background:var(--calm)"></i>현금으로 짓는 하이퍼스케일러</span>
+    <span><i class="sw" style="background:var(--rule)"></i>지수</span>
+  </div>
+  <p class="meta">9/30 → 10/26 종가 수익률 <span class="tag t0">T0 yfinance</span></p>
+  <div class="tbl"><table>
+    <thead><tr><th>구간</th><th class="num">CRWV</th><th class="num">NBIS</th><th class="num">META</th><th class="num">GOOGL</th><th class="num">NVDA</th><th class="num">SMH</th><th class="num">MSFT</th><th class="num">QQQ</th></tr></thead>
+    <tbody>
+      <tr><td>10/13 → 10/16 (충격 주간)</td><td class="num neg">−21.1</td><td class="num neg">−20.0</td><td class="num neg">−7.0</td><td class="num neg">−3.7</td><td class="num neg">−6.3</td><td class="num neg">−8.2</td><td class="num neg">−2.6</td><td class="num neg">−4.5</td></tr>
+      <tr><td>10/16 → 10/26 (이후)</td><td class="num neg">−10.1</td><td class="num neg">−7.4</td><td class="num neg">−11.1</td><td class="num neg">−7.0</td><td class="num pos">+0.9</td><td class="num pos">+0.3</td><td class="num pos">+0.7</td><td class="num pos">+0.3</td></tr>
+    </tbody>
+  </table></div>
+  <ul>
+    <li><b>판정: 종목 이슈로 시작해 “빚으로 짓는 AI capex” 전체로 번진 상태입니다.</b> 하이퍼스케일러 전체가 빠진 게 아닙니다. 충격 주간에는 반도체까지 같이 빠졌지만, 10/16 이후 NVDA·SMH·MSFT는 회복했습니다. 반면 네오클라우드와 META·GOOGL은 계속 빠졌습니다. 시장이 수요보다 조달 구조를 보고 줄을 세우고 있습니다.</li>
+    <li><b>수요 지표는 오히려 위를 가리킵니다.</b> JPM은 10/18에 2026·2027년 하이퍼스케일러 capex 증가율 전망을 85%, 70%로 올렸습니다(CLM-20261018-cahier_de_market-11031-1). 바클레이즈 계산으로도 코어위브 비중은 4~5%입니다.</li>
+    <li><b>META·GOOGL에는 자기 이슈도 섞여 있습니다.</b> 10/14 구겐하임이 META의 2027년 capex 추정치를 $203B에서 $225B로 올렸고 <span class="tag t3">T3</span>, 알파벳은 장기부채가 상반기에 두 배로 늘었습니다 <span class="tag t3">T3</span>. 실적 발표를 앞둔 capex 부담 할인이 코어위브 건과 겹친 것으로 봅니다 <span class="tag inf">추정</span>.</li>
+  </ul>
+</section>
+
+<section>
+  <h2><span class="n">5</span>과거 비슷한 사례</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>사례</th><th>같은 점</th><th>다른 점</th><th>무엇이 끝냈나</th></tr></thead>
+    <tbody>
+      <tr><td><b>2025년 11월 네오클라우드 1차 흔들림</b><br><span class="meta">가장 가까운 사례</span></td>
+        <td>CRWV $183.6(25/6/20) → $64.6(25/12/17). 10/29 → 11/21 구간 CRWV −48.8, NBIS −33.4, ORCL −27.8, QQQ −7.2, KOSPI −5.6 <span class="tag t0">T0</span></td>
+        <td>이번엔 채권 시장이 “노”라고 말함: 회사채 15%, CCC 스프레드 13.6%p(당시 최고 9.2), 미 10년물 5.0%(당시 4.2% 이하) <span class="tag t0">FRED</span></td>
+        <td>하이퍼스케일러 capex 가이던스 계속 상향, 신규 계약 → 주식 시장 재개방. 저점 후 60거래일 동안 CRWV +33, NBIS +72, KOSPI +37. 2026년 5월 고점 $138</td></tr>
+      <tr><td><b>2015–16 에너지 하이일드</b></td>
+        <td>섹터 capex를 하이일드 채권으로 조달. 저등급 스프레드는 폭발했지만 지수는 버팀. 14/6/20 → 16/2/11 구간 XLE −44, JNK −17, SPY −4, QQQ +6 <span class="tag t0">T0</span></td>
+        <td>당시엔 산출물 가격(유가)이 붕괴. 지금은 수요는 살아 있고 임대 단가 경쟁이 문제(네오클라우드 임대료가 하이퍼스케일러의 40%)</td>
+        <td>유가 바닥, 연준 인상 속도 조절, 부실 업체 정리. 16/2/11 → 연말 XLE +43, JNK +23, SPY +25</td></tr>
+      <tr><td><b>2000–02 통신 인프라 버블</b><br><span class="meta">최악 시나리오, 일반 역사(KB 데이터 없음)</span></td>
+        <td>수요 서사에 기대 하이일드와 벤더 파이낸싱(루슨트·노텔이 고객에 대출)으로 망을 깔았음. 엔비디아의 네오클라우드 지분·보증 구조와 닮음</td>
+        <td>당시엔 실제 수요가 공급을 한참 못 따라감. 지금 최대 구매자(MSFT·GOOGL·AMZN·META)는 현금이 많은 IG 기업이고 capex 가이던스도 상승 중</td>
+        <td>글로벌 크로싱·월드컴 파산(2002)으로 과잉설비 정리. 수년이 걸림</td></tr>
+    </tbody>
+  </table></div>
+  <p>지금까지의 경로는 1번과 2번 사이입니다. 크레딧이 1번보다 훨씬 나쁘지만, 2번처럼 저등급에 갇혀 있고 IG와 지수로는 번지지 않았습니다. 3번으로 가려면 하이퍼스케일러가 capex를 깎아야 하는데, 그 신호는 아직 없습니다.</p>
+</section>
+
+<section>
+  <h2><span class="n">6</span>내 포트폴리오 기준 영향</h2>
+  <p class="meta">장부 10/24 기준 총 ₩44.4M(현금 포함), 환율 1,323.66원/$. <code>stock-analysis/data/my-portfolio.json</code>을 읽기만 했습니다.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>경로</th><th>해당 보유</th><th class="num">비중</th><th>설명</th></tr></thead>
+    <tbody>
+      <tr><td>직접 노출</td><td>CRWV 없음</td><td class="num">0%</td><td>나스닥100 ETF와 GPIQ(₩6.56M) × 지수 비중 0.07% ≈ <b>₩5천 원</b>. 무시해도 됩니다</td></tr>
+      <tr><td><b>① 외국인 KOSPI 매도</b><br><span class="meta">지금 가장 크게 맞은 곳</span></td><td>한화에어로스페이스, 로보티즈</td><td class="num">8.9%<br>2.5%</td><td>10월 한화에어로 −22.2%, 로보티즈 −12.4%, KOSPI −16.3% <span class="tag t0">T0</span>. AI와 무관한 대형주도 외국인 매도에 같이 팔림 <span class="tag inf">추정</span></td></tr>
+      <tr><td><b>② AI capex 재평가</b></td><td>KODEX 나스닥100, GPIQ, GOOGL, KODEX S&amp;P500</td><td class="num">11.5%<br>3.3%<br>4.8%<br>5.2%</td><td>나스닥100은 AI·반도체·하이퍼스케일러가 절반 이상 <span class="tag inf">추정</span>. GOOGL은 시장이 지금 깎고 있는 “빚으로 capex를 늘리는” 그룹(10/16 이후 −7%). GPIQ는 하락은 그대로 받고 반등은 제한되는 구조</td></tr>
+      <tr><td>③ 금리·크레딧</td><td>서클(CRCL)</td><td class="num">2.6%</td><td>양방향. 금리가 높으면 준비금 이자수익에 유리하지만, 위험회피 장세에는 불리</td></tr>
+      <tr><td>완충</td><td>애플, 소니, P&amp;G, 현금</td><td class="num">15.6%<br>11.7%<br>4.8%<br>29.3%</td><td>AI capex 부담이 작거나 방어적인 자산. 현금 ₩13.0M(달러 $6,543 포함)</td></tr>
+    </tbody>
+  </table></div>
+  <h3>시나리오 <span class="tag inf">추정</span></h3>
+  <ul>
+    <li><b>격리(네오클라우드에 한정, 기본):</b> 포트폴리오 영향은 거의 없습니다. 변수는 외국인 KOSPI 매도가 이어지느냐이고, 이건 코어위브보다 한국 쪽 수급 문제입니다.</li>
+    <li><b>2025년 11월 규모로 재현:</b> QQQ −7%, KOSPI −6%, GOOGL −10%, 애플 −5%를 가정하면 약 <b>−₩1.4M(포트폴리오 −3.1%)</b>입니다. 내역은 나스닥 ETF와 GPIQ −₩0.46M, 애플 −₩0.35M, 한화에어로 −₩0.22M, GOOGL −₩0.21M, S&amp;P ETF −₩0.09M, 로보티즈 −₩0.06M입니다.</li>
+    <li><b>통신 버블형(하이퍼스케일러 capex 삭감):</b> 나스닥 노출 전체가 크게 재평가되는 경로입니다. 아래 신호가 켜지기 전에는 가능성이 낮다고 봅니다.</li>
+  </ul>
+  <p class="meta">매수·매도 권고가 아니라 노출 지도입니다. 판단은 직접 하시면 됩니다.</p>
+</section>
+
+<section>
+  <h2><span class="n">7</span>무엇이 이 판단을 바꾸나</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>시점</th><th>신호</th><th>확산 쪽</th><th>진정 쪽</th></tr></thead>
+    <tbody>
+      <tr><td class="num">10/27–28</td><td>FOMC(미 10년물 5.0%)</td><td>인상 쪽으로 기울면 부채형 빌더에 직격</td><td>동결과 완화 시사</td></tr>
+      <tr><td>10월 말~</td><td>빅테크 실적: capex 가이던스와 조달 방식</td><td>capex 삭감·지연 → “수요” 이야기로 바뀜, NVDA·SMH 동반 하락</td><td>capex 유지·상향을 FCF로 감당</td></tr>
+      <tr><td>11월 중</td><td>코어위브 3분기 실적(날짜 확인 필요): 백로그, 차환, 지연대출(DDTL)</td><td>조달 계획 공백</td><td>신규 담보 조달·고객 선급금</td></tr>
+      <tr><td>상시</td><td>CRWV 2031/32년물 금리, 5년 CDS</td><td>15~16% 위 고착, CDS 상승</td><td>12% 아래로 복귀</td></tr>
+      <tr><td>상시(FRED)</td><td>CCC OAS 13.56%p, HY 3.38%p</td><td>IG 스프레드까지 확대</td><td>CCC가 11%대로 복귀</td></tr>
+      <tr><td class="num">11/16 전후</td><td>3분기 13F</td><td colspan="2">3분기 중 누가 줄였는지 확인(10월 매도는 2월 공개분에서 보임)</td></tr>
+      <tr><td class="num">11/30</td><td>나스닥100 정기 변경 기준일</td><td>CRWV가 125위 밖이면 12월 편출</td><td>125위 안이면 유지</td></tr>
+      <tr><td>매일</td><td>KRX 외국인·연기금</td><td>외국인 매도 재가속, 연기금 0 유지</td><td>외국인 순매수 지속(10/16 이후 3일 매수)</td></tr>
+    </tbody>
+  </table></div>
+  <p><b>반론(PM이라면 이렇게 말할 것):</b> 네오클라우드는 하이퍼스케일러가 아닌 AI 랩들의 한계 GPU 구매자입니다. 이들의 자금줄이 막히면 엔비디아의 증분 수요가 줄어들고, 바클레이즈의 “4~5%”는 네비우스·람다·크루소·오라클 리스 같은 2차 효과를 빠뜨린 숫자입니다. <b>이 판단을 무너뜨릴 단 하나의 고리</b>는 “수요는 그대로”라는 가정입니다. 빅테크 실적에서 capex가 꺾이면 결론이 바뀝니다.</p>
+</section>
+
+<section class="src">
+  <h2><span class="n">·</span>근거</h2>
+  <p>KB 클레임 6건: CLM-20261015-samsung_macro_jung-2165-1, CLM-20261018-cahier_de_market-11023-2, CLM-20261019-cahier_de_market-11045-1, CLM-20261020-cahier_de_market-11060-1, CLM-20261018-cahier_de_market-11031-1, -11031-2. 모두 셀사이드·언론의 텔레그램 릴레이입니다. 한 채널(harvey_macro_story)은 AI capex 자금 부족 이야기를 증폭하는 편향이 있어 수치 근거로는 쓰지 않았습니다. 원자료(T0)는 yfinance 가격, FRED 스프레드·금리, SPDR ETF 흐름, KRX 투자자별 매매입니다. 공시(T1)는 SEC 13F(국민연금 CIK 1608046)와 나스닥100 방법론(2026-04-30)입니다.</p>
+  <p>근거가 없는 부분: 데이터센터 지연 보도의 원출처, CRWV 단일종목 레버리지 ETF 존재 여부, 나스닥100 추적 자금 총액, 전체 적격 종목 기준 125위 경계 시총.</p>
+  <p>KB에 저장: <code>institutions/INST-nasdaq100.md</code>(신규: 방법론 규칙, CRWV 상태), <code>INST-nps.md</code>(13F 보유 내역), <code>UNIVERSE.md</code>(카드 목록). <code>kb check</code> 결과 오류 0건입니다.</p>
+  <ul>
+    <li><a href="https://www.cnbc.com/2026/10/14/coreweave-stock-bond-yields-ai-debt.html">CNBC 10/14: 채권 금리 15% 근접</a></li>
+    <li><a href="https://www.roic.ai/news/coreweave-shares-plunge-to-lowest-since-may-2025-as-credit-fears-mount-10-15-2026">roic.ai 10/15: 2025년 5월 이후 최저, CDS</a></li>
+    <li><a href="https://money.usnews.com/investing/news/articles/2026-10-16/coreweave-shares-bonds-headed-for-steep-weekly-losses-as-ai-borrowing-concerns-mount">US News/Reuters 10/16: 주식·채권 주간 급락</a></li>
+    <li><a href="https://www.forbes.com/sites/the-prompt/2026/10/20/coreweave-stock-plunges-25-as-ai-debt-fears-mount/">Forbes 10/20</a> · <a href="https://www.cnbc.com/2026/10/21/coreweaves-market-confidence-erodes-as-bond-yields-spike-stock-sinks.html">CNBC 10/21</a> · <a href="https://www.timothysykes.com/news/coreweave-inc-crwv-news-2026_10_26/">10/26 정리(모건스탠리, 창업자 매도)</a></li>
+    <li><a href="https://x.com/S3Partners/status/2113265147204546645">S3 Partners: 공매도 6,850만 주, 패시브 약 절반</a> · <a href="https://www.gurufocus.com/news/9139157/short-sellers-gain-17b-on-coreweave-crwv-amid-ai-infrastructure-selloff">GuruFocus: 공매도 수익 $1.7B</a></li>
+    <li><a href="https://www.nasdaq.com/press-release/coreweave-join-nasdaq-100-index-2026-06-12">나스닥: CRWV 나스닥100 편입(6/22)</a> · <a href="https://indexes.nasdaqomx.com/docs/methodology_NDX.pdf">NDX 방법론</a> · <a href="https://indexes.nasdaqomx.com/docs/NDX_Consultation-February_2026.pdf">2026년 2월 컨설테이션</a></li>
+    <li><a href="https://www.sec.gov/Archives/edgar/data/1608046/000119312526347818/">국민연금 13F(2026-06-30)</a></li>
+    <li><a href="https://www.mt.co.kr/world/2026/10/26/2026102609452484966">머니투데이 10/26: 서학개미 순매도</a> · <a href="https://biz.chosun.com/stock/stock_general/2026/10/23/NJE2R3B5VJHFRMBXR5WUGQESHQ/">조선비즈 10/23: 자사주 매입 마무리</a> · <a href="https://www.newspim.com/news/view/20261026000460">뉴스핌 10/27: 신용쇼크 확산</a> · <a href="https://www.hankyung.com/article/202610204446i">한경 10/20: 2032년물 YTM 14.9%</a></li>
+    <li><a href="https://www.heygotrade.com/en/news/meta-meta-stock-news-october-15-2026/">META 10/14–15: 구겐하임 capex 추정 상향</a> · <a href="https://www.news1.kr/world/international-economy/6325181">뉴스1 10/20: 골드만·JPM “우려 과도”</a></li>
+  </ul>
+</section>
+</div>
