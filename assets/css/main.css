@@ -456,6 +456,17 @@ button { font: inherit; cursor: pointer; }
 }
 :root[data-theme="dark"] .alpha-badge { color: #FB7185; border-color: rgba(251, 113, 133, 0.45); }
 
+.bench-tf-bar {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border: 1px solid var(--line-hi);
+  background: var(--bg-soft);
+}
+.bench-tf-bar .seg-btn {
+  padding: 6px 6px;
+  font-size: 11px;
+  text-align: center;
+}
 .bench-bars { display: flex; flex-direction: column; gap: 11px; flex: 1; justify-content: center; }
 .bbar-row { display: flex; flex-direction: column; gap: 4px; }
 .bbar-top { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; font-size: 12px; }

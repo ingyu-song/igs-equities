@@ -54,7 +54,13 @@ const I18N = {
     'bench.title': '벤치마크 대비 성과',
     'bench.alpha': 'vs S&P 500 {v}',
     'bench.since': '기준일 {d}',
+    'bench.sinceCap': '운용 시작일 {d} (6M 미만)',
     'bench.local': '현지통화 {v}',
+    'tf.1D': '하루',
+    'tf.1W': '1주',
+    'tf.1M': '1개월',
+    'tf.6M': '6개월',
+    'tf.6MCap': '6M · 시작일',
     'cov.label': 'LIVE COVERAGE UNIVERSE',
     'cov.tableTitle': '단일 종목 커버리지',
     'cov.searchPh': '티커 또는 종목 검색…',
@@ -149,7 +155,13 @@ const I18N = {
     'bench.title': 'Alpha vs Benchmarks',
     'bench.alpha': 'vs S&P 500 {v}',
     'bench.since': 'Since {d}',
+    'bench.sinceCap': 'Inception {d} (<6M)',
     'bench.local': 'Local {v}',
+    'tf.1D': '1D',
+    'tf.1W': '1W',
+    'tf.1M': '1M',
+    'tf.6M': '6M',
+    'tf.6MCap': '6M · ITD',
     'cov.label': 'LIVE COVERAGE UNIVERSE',
     'cov.tableTitle': 'Single-Name Coverage',
     'cov.searchPh': 'Filter ticker or company…',
@@ -244,7 +256,13 @@ const I18N = {
     'bench.title': '基准对比与超额收益',
     'bench.alpha': '跑赢标普 {v}',
     'bench.since': '起始日 {d}',
+    'bench.sinceCap': '成立日 {d} (不足6月)',
     'bench.local': '原币种 {v}',
+    'tf.1D': '1日',
+    'tf.1W': '1周',
+    'tf.1M': '1个月',
+    'tf.6M': '6个月',
+    'tf.6MCap': '6M · 成立',
     'cov.label': 'LIVE COVERAGE UNIVERSE',
     'cov.tableTitle': '个股覆盖清单',
     'cov.searchPh': '搜索代码或公司名称…',
@@ -381,6 +399,7 @@ const state = {
   reports: [],
   activeTheme: 'ALL',
   selectedTicker: null,
+  benchTf: '6M',
   sortBy: 'chg',
   query: '',
   newsRegion: 'global',
@@ -549,27 +568,47 @@ function renderBookAndBenchmarks() {
 
   const b = state.benchmarks;
   if (b && Array.isArray(b.items)) {
-    const selfRet = s ? Number(s.pnlPct) : null;
+    const tf = state.benchTf || '6M';
+    const pSelf = s && s.periods && s.periods[tf];
+    const pMeta = b.periodsMeta && b.periodsMeta[tf];
+
+    // Show clean "6M · 시작일" / "6M · ITD" label when 6M is capped at inception
+    const cap6m = (s && s.periods && s.periods['6M'] && s.periods['6M'].cappedToInception) ||
+                  (b.periodsMeta && b.periodsMeta['6M'] && b.periodsMeta['6M'].cappedToInception);
+    if ($('#tf6mBtn')) {
+      $('#tf6mBtn').textContent = cap6m ? t('tf.6MCap') : t('tf.6M');
+    }
+
+    const selfRet = pSelf ? Number(pSelf.returnPct)
+      : (tf === '1D' && s ? Number(s.dailyPct) : (s ? Number(s.pnlPct) : null));
+
     const sp = b.items.find(x => x.key === 'sp500');
-    if (selfRet != null && sp) {
-      const alpha = selfRet - Number(sp.returnPctKRW);
+    const spPeriod = sp && sp.periods && sp.periods[tf];
+    const spRet = spPeriod ? Number(spPeriod.returnPctKRW) : (sp ? Number(sp.returnPctKRW) : null);
+    if (selfRet != null && spRet != null) {
+      const alpha = selfRet - spRet;
       $('#alphaBadge').textContent = t('bench.alpha', { v: fmtSignedPct(alpha, 1) });
     }
+
     const rows = [];
     if (selfRet != null) {
       rows.push({ name: t('book.selfLbl'), val: selfRet, sub: 'KRW', isSelf: true });
     }
     b.items.forEach(it => {
+      const ip = it.periods && it.periods[tf];
+      const vKrw = ip ? Number(ip.returnPctKRW) : Number(it.returnPctKRW);
+      const vLoc = ip ? Number(ip.returnPct) : Number(it.returnPct);
       rows.push({
         name: it.name,
-        val: Number(it.returnPctKRW),
-        sub: t('bench.local', { v: fmtSignedPct(it.returnPct, 1) }),
+        val: vKrw,
+        sub: t('bench.local', { v: fmtSignedPct(vLoc, 1) }),
         isSelf: false
       });
     });
-    const maxAbs = Math.max(10, ...rows.map(r => Math.abs(r.val)));
+
+    const maxAbs = Math.max(2, ...rows.map(r => Math.abs(r.val)));
     $('#benchBars').innerHTML = rows.map(r => {
-      const w = Math.min(100, Math.max(4, (Math.abs(r.val) / maxAbs) * 100));
+      const w = Math.min(100, Math.max(3, (Math.abs(r.val) / maxAbs) * 100));
       const valCls = r.val > 0 ? 'num-gain' : r.val < 0 ? 'num-loss' : '';
       const fillCls = r.isSelf ? 'bbar-fill--self' : (r.val >= 0 ? 'bbar-fill--gain' : 'bbar-fill--loss');
       return `<div class="bbar-row">
@@ -580,8 +619,16 @@ function renderBookAndBenchmarks() {
         <div class="bbar-track"><div class="bbar-fill ${fillCls}" style="width:${w.toFixed(1)}%"></div></div>
       </div>`;
     }).join('');
-    $('#benchSince').textContent = t('bench.since', { d: b.startDate || '–' });
-    $('#benchFx').textContent = b.fxNow ? `USD/KRW ${Number(b.fxNow).toFixed(1)} (${fmtSignedPct(b.fxReturnPct, 1)})` : '';
+
+    const isCapped = Boolean((pSelf && pSelf.cappedToInception) || (pMeta && pMeta.cappedToInception));
+    const baseDate = (pSelf && pSelf.baseDate) || (pMeta && pMeta.baseDate) || b.startDate || '–';
+    $('#benchSince').textContent = isCapped
+      ? t('bench.sinceCap', { d: baseDate })
+      : t('bench.since', { d: baseDate });
+
+    const fxNow = (pMeta && pMeta.fxNow) || b.fxNow;
+    const fxRet = pMeta ? pMeta.fxReturnPct : b.fxReturnPct;
+    $('#benchFx').textContent = fxNow ? `USD/KRW ${Number(fxNow).toFixed(1)} (${fmtSignedPct(fxRet, 1)})` : '';
   }
 }
 
@@ -967,6 +1014,14 @@ function bindEvents() {
   });
 
   $('#covSearch').addEventListener('input', e => { state.query = e.target.value; renderCoverage(); });
+  $$('[data-tf]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.benchTf = btn.dataset.tf;
+      $$('[data-tf]').forEach(b => b.classList.toggle('is-active', b.dataset.tf === state.benchTf));
+      renderBookAndBenchmarks();
+    });
+  });
+
   $$('[data-sort]').forEach(btn => {
     btn.addEventListener('click', () => {
       state.sortBy = btn.dataset.sort;
