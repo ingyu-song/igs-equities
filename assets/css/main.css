@@ -434,16 +434,6 @@ button { font: inherit; cursor: pointer; }
 .deploy-bar__eq { background: linear-gradient(90deg, var(--burg), var(--burg-bright)); transition: width 0.35s var(--ease); }
 .deploy-bar__cash { background: #71717A; opacity: 0.55; transition: width 0.35s var(--ease); }
 
-.book-foot-stats {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  border-top: 1px solid var(--line);
-  padding-top: 12px;
-  gap: 12px;
-}
-.bfstat { display: flex; flex-direction: column; gap: 3px; }
-.bfstat span { font-size: 10px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--mute); }
-.bfstat b { font: 600 13.5px/1.2 var(--mono); color: var(--ink); }
 
 /* Benchmark Horizontal Bar Comparison */
 .alpha-badge {
@@ -806,6 +796,5 @@ button { font: inherit; cursor: pointer; }
 }
 @media (max-width: 600px) {
   .eq-stats { grid-template-columns: 1fr; }
-  .book-foot-stats { grid-template-columns: 1fr; }
   .chg-bar-wrap { display: none; }
 }

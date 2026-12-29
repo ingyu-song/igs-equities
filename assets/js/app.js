@@ -30,10 +30,10 @@ const I18N = {
     'tape.synced': '동기화',
     'hero.kicker': 'IGS PARTNERS · PUBLIC EQUITIES DIVISION',
     'hero.title': '퍼블릭 에쿼티 & 펀더멘털 데스크',
-    'hero.desc': 'IGS Partners 산하 상장주식 운용 데스크의 대외 대시보드입니다. 실제 상장주식 운용 규모(AUM), 글로벌 벤치마크 대비 알파, 단일 종목 커버리지, 실적 캐탈리스트, 리서치 메모 및 AI 모의펀드를 실시간 연동합니다.',
+    'hero.desc': 'IGS Partners 산하 상장주식 운용 데스크의 대외 대시보드입니다. 실운용 수익률, 글로벌 벤치마크 대비 알파, 단일 종목 커버리지, 실적 캐탈리스트, 리서치 메모 및 AI 모의펀드를 실시간 연동합니다.',
     'hero.ctaFund': 'IGS Partners 플랫폼 →',
     'hero.ctaRes': 'IGS Research 아카이브 ↗',
-    'kpi.fundAum': '실제 상장주식 AUM',
+    'kpi.fundRet': '실운용 누적 수익률',
     'kpi.coverage': '커버리지 종목',
     'kpi.claudeLbl': 'AI 모의펀드 NAV',
     'tab.coverage': '데스크 터미널',
@@ -45,9 +45,6 @@ const I18N = {
     'book.daily': '전일 대비',
     'book.equity': '주식 투자',
     'book.cash': '현금',
-    'book.cost': '매입 원가',
-    'book.pnlKrw': '평가 손익',
-    'book.dayKrw': '일간 손익',
     'book.positions': '{n}개 포지션',
     'book.selfLbl': 'IGS Equities (실운용)',
     'bench.kicker': 'RELATIVE PERFORMANCE · KRW BASIS',
@@ -131,10 +128,10 @@ const I18N = {
     'tape.synced': 'SYNCED',
     'hero.kicker': 'IGS PARTNERS · PUBLIC EQUITIES DIVISION',
     'hero.title': 'Public Equities & Fundamental Desk',
-    'hero.desc': 'Front-facing equities dashboard of IGS Partners. Live-synced with actual equities AUM, relative alpha vs global benchmarks, single-name coverage, earnings catalysts, research memos, and the autonomous AI paper fund.',
+    'hero.desc': 'Front-facing equities dashboard of IGS Partners. Live-synced with actual book returns, relative alpha vs global benchmarks, single-name coverage, earnings catalysts, research memos, and the autonomous AI paper fund.',
     'hero.ctaFund': 'Open IGS Partners →',
     'hero.ctaRes': 'IGS Research Archive ↗',
-    'kpi.fundAum': 'Live Equities AUM',
+    'kpi.fundRet': 'Live Book Return',
     'kpi.coverage': 'Active Coverage',
     'kpi.claudeLbl': 'AI Paper Fund NAV',
     'tab.coverage': 'Desk Terminal',
@@ -146,9 +143,6 @@ const I18N = {
     'book.daily': '1D Move',
     'book.equity': 'Equities Deployed',
     'book.cash': 'Cash',
-    'book.cost': 'Cost Basis',
-    'book.pnlKrw': 'Unrealized P&L',
-    'book.dayKrw': '1D P&L',
     'book.positions': '{n} Positions',
     'book.selfLbl': 'IGS Equities (Live)',
     'bench.kicker': 'RELATIVE PERFORMANCE · KRW BASIS',
@@ -232,10 +226,10 @@ const I18N = {
     'tape.synced': '同步于',
     'hero.kicker': 'IGS PARTNERS · 二级市场股票研究部',
     'hero.title': '二级市场股票与基本面研究台',
-    'hero.desc': 'IGS Partners 旗下二级市场股票对外仪表盘，实时同步实盘组合管理规模（AUM）、相对全球基准超额收益、个股覆盖池、财报催化日历、深度备忘录及 Claude AI 模拟组合。',
+    'hero.desc': 'IGS Partners 旗下二级市场股票对外仪表盘，实时同步实盘组合收益率、相对全球基准超额收益、个股覆盖池、财报催化日历、深度备忘录及 Claude AI 模拟组合。',
     'hero.ctaFund': '进入 IGS Partners →',
     'hero.ctaRes': 'IGS Research 档案库 ↗',
-    'kpi.fundAum': '实盘股票 AUM',
+    'kpi.fundRet': '实盘累计收益率',
     'kpi.coverage': '覆盖标的数',
     'kpi.claudeLbl': 'AI 模拟基金净值',
     'tab.coverage': '投研终端',
@@ -247,9 +241,6 @@ const I18N = {
     'book.daily': '日涨跌幅',
     'book.equity': '股票持仓',
     'book.cash': '现金',
-    'book.cost': '持仓成本',
-    'book.pnlKrw': '浮动盈亏',
-    'book.dayKrw': '当日盈亏',
     'book.positions': '{n} 个持仓',
     'book.selfLbl': 'IGS Equities (实盘)',
     'bench.kicker': 'RELATIVE PERFORMANCE · KRW BASIS',
@@ -529,41 +520,31 @@ function renderTickerTape() {
 
 function renderBookAndBenchmarks() {
   const s = state.summary;
-  if (s && s.totalAUM != null) {
-    $('#kpiFundAum').textContent = fmtCompactKRW(s.totalAUM);
+  // public-summary.json carries returns and weights only, never amounts
+  if (s && s.pnlPct != null) {
+    const cls = v => v > 0 ? ' num-gain' : v < 0 ? ' num-loss' : '';
+    $('#kpiFundRet').textContent = fmtSignedPct(s.pnlPct, 2);
     const kpiD = $('#kpiFundDelta');
-    kpiD.textContent = `${fmtSignedPct(s.pnlPct, 2)} · 1D ${fmtSignedPct(s.dailyPct, 2)}`;
-    kpiD.style.color = s.pnlPct >= 0 ? '#FB7185' : '#93C5FD';
+    kpiD.textContent = `1D ${fmtSignedPct(s.dailyPct, 2)}`;
+    kpiD.style.color = s.dailyPct >= 0 ? '#FB7185' : '#93C5FD';
 
-    $('#bookAum').textContent = fmtCompactKRW(s.totalAUM);
-    $('#bookAumExact').textContent = fmtKRW(s.totalAUM);
     $('#bookPosBadge').textContent = t('book.positions', { n: s.positionsCount || 0 });
     $('#bookUpdatedAt').textContent = t('updated', { d: s.updatedAt || '–' });
 
     const retEl = $('#bookRet');
     retEl.textContent = fmtSignedPct(s.pnlPct, 2);
-    retEl.className = s.pnlPct > 0 ? 'num-gain' : s.pnlPct < 0 ? 'num-loss' : '';
+    retEl.className = `book-aum${cls(s.pnlPct)}`;
 
     const dayEl = $('#bookDaily');
     dayEl.textContent = fmtSignedPct(s.dailyPct, 2);
-    dayEl.className = s.dailyPct > 0 ? 'num-gain' : s.dailyPct < 0 ? 'num-loss' : '';
+    dayEl.className = cls(s.dailyPct).trim();
 
     const cashPct = Number(s.cashPct) || 0;
     const eqPct = Math.max(0, 100 - cashPct);
-    $('#bookEqVal').textContent = fmtCompactKRW(s.equityValue);
     $('#bookEqPct').textContent = `${eqPct.toFixed(1)}%`;
-    $('#bookCashVal').textContent = fmtCompactKRW(s.cashValue);
     $('#bookCashPct').textContent = `${cashPct.toFixed(1)}%`;
     $('#deployEqBar').style.width = `${eqPct.toFixed(1)}%`;
     $('#deployCashBar').style.width = `${cashPct.toFixed(1)}%`;
-
-    $('#bookCost').textContent = fmtCompactKRW(s.totalCost);
-    const pnlK = $('#bookPnlKrw');
-    pnlK.textContent = `${s.pnlBase > 0 ? '+' : ''}${fmtKRW(s.pnlBase)}`;
-    pnlK.className = s.pnlBase > 0 ? 'num-gain' : s.pnlBase < 0 ? 'num-loss' : '';
-    const dayK = $('#bookDayKrw');
-    dayK.textContent = `${s.dailyPnl > 0 ? '+' : ''}${fmtKRW(s.dailyPnl)}`;
-    dayK.className = s.dailyPnl > 0 ? 'num-gain' : s.dailyPnl < 0 ? 'num-loss' : '';
   }
 
   const b = state.benchmarks;
