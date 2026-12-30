@@ -30,10 +30,10 @@ const I18N = {
     'tape.synced': '동기화',
     'hero.kicker': 'IGS PARTNERS · PUBLIC EQUITIES DIVISION',
     'hero.title': '퍼블릭 에쿼티 & 펀더멘털 데스크',
-    'hero.desc': 'IGS Partners 산하 상장주식 운용 데스크의 대외 대시보드입니다. 실운용 수익률, 글로벌 벤치마크 대비 알파, 단일 종목 커버리지, 실적 캐탈리스트, 리서치 메모 및 AI 모의펀드를 실시간 연동합니다.',
+    'hero.desc': 'IGS Partners 산하 상장주식 운용 데스크의 대외 대시보드입니다. 실제 포트폴리오 기준가, 글로벌 벤치마크 대비 성과, 단일 종목 커버리지, 실적 캐탈리스트, 리서치 메모 및 AI 모의펀드를 실시간 연동합니다.',
     'hero.ctaFund': 'IGS Partners 플랫폼 →',
     'hero.ctaRes': 'IGS Research 아카이브 ↗',
-    'kpi.fundRet': '실운용 누적 수익률',
+    'kpi.fundRet': '실제 포트폴리오 기준가',
     'kpi.coverage': '커버리지 종목',
     'kpi.claudeLbl': 'AI 모의펀드 NAV',
     'tab.coverage': '데스크 터미널',
@@ -47,17 +47,24 @@ const I18N = {
     'book.cash': '현금',
     'book.positions': '{n}개 포지션',
     'book.selfLbl': 'IGS Equities (실운용)',
+    'book.navSub': '기준가 · {d} = 100 · {a} 종가 기준',
+    'book.note': '실제 계좌의 보유 종목과 현금으로 매일 자동 계산합니다. 이미 판 종목의 손익도 들어 있고, 입출금은 영향을 주지 않습니다. 수수료·세금·배당은 빠져 있으며 외부 검증을 받은 기록은 아닙니다.',
+    'nav.dd': '최대 낙폭',
+    'nav.vol': '변동성 (연)',
+    'nav.beta': '베타 (S&P 500)',
+    'nav.win': '이익 낸 매도',
+    'nav.vsSp': 'S&P 500 {v}',
+    'nav.cash': '평균 현금 {v}',
+    'nav.trades': '{w} / {n}건',
     'bench.kicker': 'RELATIVE PERFORMANCE · KRW BASIS',
     'bench.title': '벤치마크 대비 성과',
     'bench.alpha': 'vs S&P 500 {v}',
     'bench.since': '기준일 {d}',
-    'bench.sinceCap': '운용 시작일 {d} (6M 미만)',
     'bench.local': '현지통화 {v}',
     'tf.1D': '하루',
     'tf.1W': '1주',
     'tf.1M': '1개월',
-    'tf.6M': '6개월',
-    'tf.6MCap': '6M · 시작일',
+    'tf.ITD': '시작 이후',
     'cov.label': 'LIVE COVERAGE UNIVERSE',
     'cov.tableTitle': '단일 종목 커버리지',
     'cov.searchPh': '티커 또는 종목 검색…',
@@ -128,10 +135,10 @@ const I18N = {
     'tape.synced': 'SYNCED',
     'hero.kicker': 'IGS PARTNERS · PUBLIC EQUITIES DIVISION',
     'hero.title': 'Public Equities & Fundamental Desk',
-    'hero.desc': 'Front-facing equities dashboard of IGS Partners. Live-synced with actual book returns, relative alpha vs global benchmarks, single-name coverage, earnings catalysts, research memos, and the autonomous AI paper fund.',
+    'hero.desc': 'Front-facing equities dashboard of IGS Partners. Live-synced with the unit price of the actual book, performance against global benchmarks, single-name coverage, earnings catalysts, research memos, and the autonomous AI paper fund.',
     'hero.ctaFund': 'Open IGS Partners →',
     'hero.ctaRes': 'IGS Research Archive ↗',
-    'kpi.fundRet': 'Live Book Return',
+    'kpi.fundRet': 'Live Book Unit Price',
     'kpi.coverage': 'Active Coverage',
     'kpi.claudeLbl': 'AI Paper Fund NAV',
     'tab.coverage': 'Desk Terminal',
@@ -145,17 +152,24 @@ const I18N = {
     'book.cash': 'Cash',
     'book.positions': '{n} Positions',
     'book.selfLbl': 'IGS Equities (Live)',
+    'book.navSub': 'Unit price · {d} = 100 · as of {a} close',
+    'book.note': 'Calculated daily from the shares and cash actually held. Losses and gains on sold names stay in; deposits and withdrawals do not move it. Excludes fees, taxes and dividends. Not externally verified.',
+    'nav.dd': 'Max Drawdown',
+    'nav.vol': 'Volatility (ann.)',
+    'nav.beta': 'Beta (S&P 500)',
+    'nav.win': 'Winning Sales',
+    'nav.vsSp': 'S&P 500 {v}',
+    'nav.cash': 'avg cash {v}',
+    'nav.trades': '{w} of {n}',
     'bench.kicker': 'RELATIVE PERFORMANCE · KRW BASIS',
-    'bench.title': 'Alpha vs Benchmarks',
+    'bench.title': 'Performance vs Benchmarks',
     'bench.alpha': 'vs S&P 500 {v}',
     'bench.since': 'Since {d}',
-    'bench.sinceCap': 'Inception {d} (<6M)',
     'bench.local': 'Local {v}',
     'tf.1D': '1D',
     'tf.1W': '1W',
     'tf.1M': '1M',
-    'tf.6M': '6M',
-    'tf.6MCap': '6M · ITD',
+    'tf.ITD': 'Since start',
     'cov.label': 'LIVE COVERAGE UNIVERSE',
     'cov.tableTitle': 'Single-Name Coverage',
     'cov.searchPh': 'Filter ticker or company…',
@@ -226,10 +240,10 @@ const I18N = {
     'tape.synced': '同步于',
     'hero.kicker': 'IGS PARTNERS · 二级市场股票研究部',
     'hero.title': '二级市场股票与基本面研究台',
-    'hero.desc': 'IGS Partners 旗下二级市场股票对外仪表盘，实时同步实盘组合收益率、相对全球基准超额收益、个股覆盖池、财报催化日历、深度备忘录及 Claude AI 模拟组合。',
+    'hero.desc': 'IGS Partners 旗下二级市场股票对外仪表盘，实时同步实盘单位净值、相对全球基准表现、个股覆盖池、财报催化日历、深度备忘录及 Claude AI 模拟组合。',
     'hero.ctaFund': '进入 IGS Partners →',
     'hero.ctaRes': 'IGS Research 档案库 ↗',
-    'kpi.fundRet': '实盘累计收益率',
+    'kpi.fundRet': '实盘单位净值',
     'kpi.coverage': '覆盖标的数',
     'kpi.claudeLbl': 'AI 模拟基金净值',
     'tab.coverage': '投研终端',
@@ -243,17 +257,24 @@ const I18N = {
     'book.cash': '现金',
     'book.positions': '{n} 个持仓',
     'book.selfLbl': 'IGS Equities (实盘)',
+    'book.navSub': '单位净值 · {d} = 100 · 截至 {a} 收盘',
+    'book.note': '根据真实账户的持仓与现金每日自动计算。已卖出标的的盈亏同样计入，出入金不影响净值。未计手续费、税费与股息，且未经外部审计。',
+    'nav.dd': '最大回撤',
+    'nav.vol': '年化波动率',
+    'nav.beta': '贝塔 (标普500)',
+    'nav.win': '盈利卖出',
+    'nav.vsSp': '标普500 {v}',
+    'nav.cash': '平均现金 {v}',
+    'nav.trades': '{w} / {n} 笔',
     'bench.kicker': 'RELATIVE PERFORMANCE · KRW BASIS',
-    'bench.title': '基准对比与超额收益',
-    'bench.alpha': '跑赢标普 {v}',
+    'bench.title': '基准对比',
+    'bench.alpha': 'vs 标普500 {v}',
     'bench.since': '起始日 {d}',
-    'bench.sinceCap': '成立日 {d} (不足6月)',
     'bench.local': '原币种 {v}',
     'tf.1D': '1日',
     'tf.1W': '1周',
     'tf.1M': '1个月',
-    'tf.6M': '6个月',
-    'tf.6MCap': '6M · 成立',
+    'tf.ITD': '成立以来',
     'cov.label': 'LIVE COVERAGE UNIVERSE',
     'cov.tableTitle': '个股覆盖清单',
     'cov.searchPh': '搜索代码或公司名称…',
@@ -390,7 +411,8 @@ const state = {
   reports: [],
   activeTheme: 'ALL',
   selectedTicker: null,
-  benchTf: '6M',
+  benchTf: 'ITD',
+  track: null,
   sortBy: 'chg',
   query: '',
   newsRegion: 'global',
@@ -496,9 +518,10 @@ function renderTickerTape() {
   }
   if (b && Array.isArray(b.items)) {
     b.items.forEach(it => {
-      const v = Number(it.returnPctKRW);
+      const v = Number(it.periods && it.periods['1D'] ? it.periods['1D'].returnPctKRW : NaN);
+      if (!Number.isFinite(v)) return;
       const cls = v >= 0 ? 'tape-up' : 'tape-dn';
-      parts.push(`<span class="tape-item"><span class="tape-lbl">${esc(it.name)} (KRW)</span><span class="${cls}">${fmtSignedPct(v, 1)}</span></span>`);
+      parts.push(`<span class="tape-item"><span class="tape-lbl">${esc(it.name)} 1D (KRW)</span><span class="${cls}">${fmtSignedPct(v, 1)}</span></span>`);
     });
   }
   if (state.coverage && Array.isArray(state.coverage.names) && state.coverage.names.length) {
@@ -518,27 +541,31 @@ function renderTickerTape() {
   }
 }
 
+/* track-record.json: one row per close with the live book's unit price and three indices, all 100 at the start date, in won. */
+const signCls = v => v > 0 ? 'num-gain' : v < 0 ? 'num-loss' : '';
+
+function baseRow(series, tf) {
+  if (tf === 'ITD') return series[0];
+  if (tf === '1D') return series[series.length - 2] || series[0];
+  const d = new Date(`${series[series.length - 1].d}T00:00:00Z`);
+  if (tf === '1W') {
+    d.setUTCDate(d.getUTCDate() - 7);
+  } else {
+    const day = d.getUTCDate();
+    d.setUTCMonth(d.getUTCMonth() - 1);
+    if (d.getUTCDate() !== day) d.setUTCDate(0); // 31 March - 1 month = the last day of February
+  }
+  const iso = d.toISOString().slice(0, 10);
+  return [...series].reverse().find(r => r.d <= iso) || series[0];
+}
+
+const pctFrom = (now, base) => (now / base - 1) * 100;
+
 function renderBookAndBenchmarks() {
   const s = state.summary;
-  // public-summary.json carries returns and weights only, never amounts
-  if (s && s.pnlPct != null) {
-    const cls = v => v > 0 ? ' num-gain' : v < 0 ? ' num-loss' : '';
-    $('#kpiFundRet').textContent = fmtSignedPct(s.pnlPct, 2);
-    const kpiD = $('#kpiFundDelta');
-    kpiD.textContent = `1D ${fmtSignedPct(s.dailyPct, 2)}`;
-    kpiD.style.color = s.dailyPct >= 0 ? '#FB7185' : '#93C5FD';
-
+  if (s && s.cashPct != null) {
     $('#bookPosBadge').textContent = t('book.positions', { n: s.positionsCount || 0 });
     $('#bookUpdatedAt').textContent = t('updated', { d: s.updatedAt || '–' });
-
-    const retEl = $('#bookRet');
-    retEl.textContent = fmtSignedPct(s.pnlPct, 2);
-    retEl.className = `book-aum${cls(s.pnlPct)}`;
-
-    const dayEl = $('#bookDaily');
-    dayEl.textContent = fmtSignedPct(s.dailyPct, 2);
-    dayEl.className = cls(s.dailyPct).trim();
-
     const cashPct = Number(s.cashPct) || 0;
     const eqPct = Math.max(0, 100 - cashPct);
     $('#bookEqPct').textContent = `${eqPct.toFixed(1)}%`;
@@ -547,70 +574,100 @@ function renderBookAndBenchmarks() {
     $('#deployCashBar').style.width = `${cashPct.toFixed(1)}%`;
   }
 
-  const b = state.benchmarks;
-  if (b && Array.isArray(b.items)) {
-    const tf = state.benchTf || '6M';
-    const pSelf = s && s.periods && s.periods[tf];
-    const pMeta = b.periodsMeta && b.periodsMeta[tf];
+  const tr = state.track;
+  if (!tr || !Array.isArray(tr.series) || tr.series.length < 2) return;
+  const now = tr.series[tr.series.length - 1];
+  const day = pctFrom(now.nav, baseRow(tr.series, '1D').nav);
+  const total = pctFrom(now.nav, tr.series[0].nav);
 
-    // Show clean "6M · 시작일" / "6M · ITD" label when 6M is capped at inception
-    const cap6m = (s && s.periods && s.periods['6M'] && s.periods['6M'].cappedToInception) ||
-                  (b.periodsMeta && b.periodsMeta['6M'] && b.periodsMeta['6M'].cappedToInception);
-    if ($('#tf6mBtn')) {
-      $('#tf6mBtn').textContent = cap6m ? t('tf.6MCap') : t('tf.6M');
-    }
+  $('#kpiFundRet').textContent = now.nav.toFixed(2);
+  const kpiD = $('#kpiFundDelta');
+  kpiD.textContent = `${t('tf.ITD')} ${fmtSignedPct(total, 2)}`;
+  kpiD.style.color = total >= 0 ? '#FB7185' : '#93C5FD';
 
-    const selfRet = pSelf ? Number(pSelf.returnPct)
-      : (tf === '1D' && s ? Number(s.dailyPct) : (s ? Number(s.pnlPct) : null));
+  $('#bookNav').textContent = now.nav.toFixed(2);
+  $('#bookNavSub').textContent = t('book.navSub', { d: tr.startDate, a: tr.asOf });
+  [['#bookRet', total], ['#bookDaily', day]].forEach(([id, v]) => {
+    $(id).textContent = fmtSignedPct(v, 2);
+    $(id).className = signCls(v);
+  });
 
-    const sp = b.items.find(x => x.key === 'sp500');
-    const spPeriod = sp && sp.periods && sp.periods[tf];
-    const spRet = spPeriod ? Number(spPeriod.returnPctKRW) : (sp ? Number(sp.returnPctKRW) : null);
-    if (selfRet != null && spRet != null) {
-      const alpha = selfRet - spRet;
-      $('#alphaBadge').textContent = t('bench.alpha', { v: fmtSignedPct(alpha, 1) });
-    }
+  const st = tr.stats || {};
+  const cells = [
+    [t('nav.dd'), st.maxDrawdownPct, `${st.maxDrawdownPct}%`, t('nav.vsSp', { v: `${st.sp500MaxDrawdownPct}%` })],
+    [t('nav.vol'), st.volPct, `${st.volPct}%`, t('nav.vsSp', { v: `${st.sp500VolPct}%` })],
+    [t('nav.beta'), st.betaSp500, Number(st.betaSp500).toFixed(2), t('nav.cash', { v: `${Math.round(st.avgCashPct)}%` })],
+    [t('nav.win'), st.closedTrades || null, `${Math.round(st.closedWins / st.closedTrades * 100)}%`, t('nav.trades', { w: st.closedWins, n: st.closedTrades })]
+  ].filter(c => c[1] != null);
+  $('#navStats').innerHTML = cells.map(([lbl, , val, sub]) =>
+    `<div class="nav-stat"><span>${esc(lbl)}</span><b>${esc(val)}</b><i>${esc(sub)}</i></div>`).join('');
 
-    const rows = [];
-    if (selfRet != null) {
-      rows.push({ name: t('book.selfLbl'), val: selfRet, sub: 'KRW', isSelf: true });
-    }
-    b.items.forEach(it => {
-      const ip = it.periods && it.periods[tf];
-      const vKrw = ip ? Number(ip.returnPctKRW) : Number(it.returnPctKRW);
-      const vLoc = ip ? Number(ip.returnPct) : Number(it.returnPct);
-      rows.push({
-        name: it.name,
-        val: vKrw,
-        sub: t('bench.local', { v: fmtSignedPct(vLoc, 1) }),
-        isSelf: false
-      });
-    });
+  drawNavChart(tr);
 
-    const maxAbs = Math.max(2, ...rows.map(r => Math.abs(r.val)));
-    $('#benchBars').innerHTML = rows.map(r => {
-      const w = Math.min(100, Math.max(3, (Math.abs(r.val) / maxAbs) * 100));
-      const valCls = r.val > 0 ? 'num-gain' : r.val < 0 ? 'num-loss' : '';
-      const fillCls = r.isSelf ? 'bbar-fill--self' : (r.val >= 0 ? 'bbar-fill--gain' : 'bbar-fill--loss');
-      return `<div class="bbar-row">
+  const tf = state.benchTf || 'ITD';
+  const base = baseRow(tr.series, tf);
+  const fxRet = pctFrom(now.usdkrw, base.usdkrw);
+  const rows = [
+    { name: t('book.selfLbl'), val: pctFrom(now.nav, base.nav), sub: 'KRW', isSelf: true },
+    ...[['S&P 500', 'sp500', true], ['Nasdaq 100', 'ndx', true], ['KOSPI', 'kospi', false]].map(([name, key, usd]) => {
+      const val = pctFrom(now[key], base[key]);
+      const local = usd ? ((1 + val / 100) / (1 + fxRet / 100) - 1) * 100 : val;
+      return { name, val, sub: usd ? t('bench.local', { v: fmtSignedPct(local, 1) }) : 'KRW', isSelf: false };
+    })
+  ];
+  const gap = Math.round((rows[0].val - rows[1].val) * 10) / 10 || 0; // || 0 turns -0 into 0
+  $('#alphaBadge').textContent = t('bench.alpha', { v: `${gap > 0 ? '+' : ''}${gap.toFixed(1)}%p` });
+
+  const maxAbs = Math.max(2, ...rows.map(r => Math.abs(r.val)));
+  $('#benchBars').innerHTML = rows.map(r => {
+    const w = Math.min(100, Math.max(3, (Math.abs(r.val) / maxAbs) * 100));
+    const fillCls = r.isSelf ? 'bbar-fill--self' : (r.val >= 0 ? 'bbar-fill--gain' : 'bbar-fill--loss');
+    return `<div class="bbar-row">
         <div class="bbar-top">
           <span class="bbar-name ${r.isSelf ? 'is-self' : ''}">${esc(r.name)} <span class="bbar-sub">${esc(r.sub)}</span></span>
-          <span class="bbar-val ${valCls}">${fmtSignedPct(r.val, 2)}</span>
+          <span class="bbar-val ${signCls(r.val)}">${fmtSignedPct(r.val, 2)}</span>
         </div>
         <div class="bbar-track"><div class="bbar-fill ${fillCls}" style="width:${w.toFixed(1)}%"></div></div>
       </div>`;
-    }).join('');
+  }).join('');
+  $('#benchSince').textContent = t('bench.since', { d: `${base.d} → ${now.d}` });
+  $('#benchFx').textContent = `USD/KRW ${now.usdkrw.toFixed(1)} (${fmtSignedPct(fxRet, 1)})`;
+}
 
-    const isCapped = Boolean((pSelf && pSelf.cappedToInception) || (pMeta && pMeta.cappedToInception));
-    const baseDate = (pSelf && pSelf.baseDate) || (pMeta && pMeta.baseDate) || b.startDate || '–';
-    $('#benchSince').textContent = isCapped
-      ? t('bench.sinceCap', { d: baseDate })
-      : t('bench.since', { d: baseDate });
-
-    const fxNow = (pMeta && pMeta.fxNow) || b.fxNow;
-    const fxRet = pMeta ? pMeta.fxReturnPct : b.fxReturnPct;
-    $('#benchFx').textContent = fxNow ? `USD/KRW ${Number(fxNow).toFixed(1)} (${fmtSignedPct(fxRet, 1)})` : '';
-  }
+function drawNavChart(tr) {
+  const ctx = $('#navChart');
+  if (!ctx || !window.Chart) return;
+  if (state.charts.nav) state.charts.nav.destroy();
+  const dark = document.documentElement.dataset.theme === 'dark';
+  const text = dark ? '#A1A1AA' : '#6B6B70';
+  const line = (label, key, color, width, dash) => ({
+    label, data: tr.series.map(r => r[key]), borderColor: color, backgroundColor: color, borderWidth: width,
+    borderDash: dash, pointRadius: 0, pointHoverRadius: 3, tension: 0.15
+  });
+  state.charts.nav = new Chart(ctx, {
+    type: 'line',
+    data: {
+      labels: tr.series.map(r => r.d),
+      datasets: [
+        line('IGS Equities', 'nav', dark ? '#FB7185' : '#6E0D25', 2.4),
+        line('S&P 500', 'sp500', dark ? '#93C5FD' : '#3B5FC0', 1.4),
+        line('KOSPI', 'kospi', dark ? '#A1A1AA' : '#8A8A90', 1.4, [4, 3])
+      ]
+    },
+    options: {
+      maintainAspectRatio: false,
+      animation: false,
+      interaction: { mode: 'index', intersect: false },
+      scales: {
+        x: { grid: { display: false }, ticks: { color: text, maxTicksLimit: 5, maxRotation: 0, font: { size: 10.5 }, callback(v) { return this.getLabelForValue(v).slice(5); } } },
+        y: { grid: { color: dark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.07)' }, ticks: { color: text, maxTicksLimit: 5, font: { size: 10.5 } } }
+      },
+      plugins: {
+        legend: { position: 'top', align: 'end', labels: { color: text, boxWidth: 14, boxHeight: 1.5, padding: 12, font: { size: 11 } } },
+        tooltip: { callbacks: { label: c => ` ${c.dataset.label} ${c.parsed.y.toFixed(2)}` } }
+      }
+    }
+  });
 }
 
 function renderCoverage() {
@@ -1033,7 +1090,7 @@ async function boot() {
   applyTheme();
   applyLang();
 
-  const [sum, bench, cov, themes, newsG, newsK, claude, reps] = await Promise.allSettled([
+  const [sum, bench, cov, themes, newsG, newsK, claude, reps, track] = await Promise.allSettled([
     fetchJson(`${STOCK_BASE}/data/public-summary.json`),
     fetchJson(`${STOCK_BASE}/data/benchmarks.json`),
     fetchJson(`${STOCK_BASE}/data/coverage.json`),
@@ -1041,10 +1098,12 @@ async function boot() {
     fetchJson(`${STOCK_BASE}/data/news_global.json`),
     fetchJson(`${STOCK_BASE}/data/news.json`),
     fetchJson(`${STOCK_BASE}/data/claude-portfolio.json`),
-    fetchJson(RESEARCH_FEED)
+    fetchJson(RESEARCH_FEED),
+    fetchJson(`${STOCK_BASE}/data/track-record.json`)
   ]);
 
   if (sum.status === 'fulfilled') state.summary = sum.value;
+  if (track.status === 'fulfilled') state.track = track.value;
   if (bench.status === 'fulfilled') state.benchmarks = bench.value;
   if (themes.status === 'fulfilled') buildThemeIndex(themes.value);
   if (cov.status === 'fulfilled') state.coverage = cov.value;

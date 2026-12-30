@@ -4,12 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>IGS Equities — IGS Partners</title>
-  <meta name="description" content="Public Equities Desk of IGS Partners — Live returns, relative benchmark alpha, coverage universe, earnings catalysts, research memos, and AI paper fund.">
+  <meta name="description" content="Public Equities Desk of IGS Partners — Live unit price and performance against benchmarks, coverage universe, earnings catalysts, research memos, and AI paper fund.">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23FFFFFF'/%3E%3Crect x='1' y='1' width='62' height='62' fill='none' stroke='%23141414' stroke-width='2'/%3E%3Crect x='0' y='58' width='64' height='6' fill='%236E0D25'/%3E%3Ctext x='32' y='38' text-anchor='middle' fill='%230A0A0A' font-family='Georgia,serif' font-size='21' font-weight='600' letter-spacing='2'%3EIGS%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+KR:wght@400;500;600&family=Noto+Serif+SC:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/main.css?v=20261229a">
+  <link rel="stylesheet" href="assets/css/main.css?v=20261230a">
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
 </head>
 <body>
@@ -63,7 +63,7 @@
       <div class="eq-hero__main">
         <div class="eq-kicker" data-i18n="hero.kicker">IGS PARTNERS · PUBLIC EQUITIES DIVISION</div>
         <h1 class="eq-title" data-i18n="hero.title">퍼블릭 에쿼티 &amp; 펀더멘털 데스크</h1>
-        <p class="eq-desc" data-i18n="hero.desc">IGS Partners 산하 상장주식 운용 데스크의 대외 대시보드입니다. 실운용 수익률, 글로벌 벤치마크 대비 알파, 단일 종목 커버리지, 실적 캐탈리스트, 리서치 메모 및 AI 모의펀드를 실시간 연동합니다.</p>
+        <p class="eq-desc" data-i18n="hero.desc">IGS Partners 산하 상장주식 운용 데스크의 대외 대시보드입니다. 실제 포트폴리오 기준가, 글로벌 벤치마크 대비 성과, 단일 종목 커버리지, 실적 캐탈리스트, 리서치 메모 및 AI 모의펀드를 실시간 연동합니다.</p>
         <div class="eq-hero__actions">
           <a href="https://ingyu-song.github.io/igs-partners/" class="btn-burg" data-i18n="hero.ctaFund">IGS Partners 플랫폼 →</a>
           <a href="https://ingyu-song.github.io/igs-research/" class="btn-ghost-w" target="_blank" rel="noopener" data-i18n="hero.ctaRes">IGS Research 아카이브 ↗</a>
@@ -77,7 +77,7 @@
       <!-- 3 Crisp Hero KPIs (Lining Tabular Numerals!) -->
       <div class="eq-stats">
         <div class="estat estat--hi">
-          <span class="estat__lbl" data-i18n="kpi.fundRet">실운용 누적 수익률</span>
+          <span class="estat__lbl" data-i18n="kpi.fundRet">실제 포트폴리오 기준가</span>
           <div class="estat__row">
             <b class="estat__num" id="kpiFundRet">–</b>
             <em class="estat__delta" id="kpiFundDelta">–</em>
@@ -113,7 +113,7 @@
     <!-- ===================== TAB 1: DESK TERMINAL (BENTO COCKPIT + SPLIT RAIL) ===================== -->
     <section id="panel-coverage" class="panel panel--active" role="tabpanel">
 
-      <!-- TOP BENTO COCKPIT: Live Equities Book (Left) + Alpha vs Benchmarks Chart (Right) -->
+      <!-- TOP BENTO COCKPIT: Live Equities Book (Left) + Benchmarks (Right) -->
       <div class="bento-top">
         <!-- Left: Flagship Live Equities Book Card -->
         <div class="card card--book">
@@ -130,16 +130,22 @@
 
           <div class="book-hero-row">
             <div class="book-aum-wrap">
-              <div class="book-aum" id="bookRet">–</div>
-              <div class="book-aum-sub" data-i18n="book.ret">누적 수익률</div>
+              <div class="book-aum" id="bookNav">–</div>
+              <div class="book-aum-sub" id="bookNavSub">–</div>
             </div>
             <div class="book-deltas">
+              <div class="delta-pill">
+                <span data-i18n="book.ret">누적 수익률</span>
+                <b id="bookRet">–</b>
+              </div>
               <div class="delta-pill">
                 <span data-i18n="book.daily">전일 대비</span>
                 <b id="bookDaily">–</b>
               </div>
             </div>
           </div>
+
+          <div class="nav-chart"><canvas id="navChart" role="img" aria-label="Unit price of the live book against the S&amp;P 500 and KOSPI, start date = 100"></canvas></div>
 
           <!-- Visual Equity vs Cash Deployment Bar -->
           <div class="deploy-block">
@@ -152,9 +158,11 @@
               <div class="deploy-bar__cash" id="deployCashBar" style="width:27%"></div>
             </div>
           </div>
+
+          <p class="nav-note" data-i18n="book.note">실제 계좌의 보유 종목과 현금으로 매일 자동 계산합니다. 이미 판 종목의 손익도 들어 있고, 입출금은 영향을 주지 않습니다. 수수료·세금·배당은 빠져 있으며 외부 검증을 받은 기록은 아닙니다.</p>
         </div>
 
-        <!-- Right: Relative Performance & Alpha vs Benchmarks -->
+        <!-- Right: Relative Performance vs Benchmarks -->
         <div class="card card--bench">
           <div class="book-head">
             <div>
@@ -167,9 +175,10 @@
             <button type="button" class="seg-btn" data-tf="1D" data-i18n="tf.1D">하루</button>
             <button type="button" class="seg-btn" data-tf="1W" data-i18n="tf.1W">1주</button>
             <button type="button" class="seg-btn" data-tf="1M" data-i18n="tf.1M">1개월</button>
-            <button type="button" class="seg-btn is-active" data-tf="6M" id="tf6mBtn" data-i18n="tf.6M">6개월</button>
+            <button type="button" class="seg-btn is-active" data-tf="ITD" data-i18n="tf.ITD">시작 이후</button>
           </div>
           <div class="bench-bars" id="benchBars"></div>
+          <div class="nav-stats" id="navStats"></div>
           <div class="bench-foot">
             <span id="benchSince">–</span>
             <span id="benchFx">–</span>
@@ -372,6 +381,6 @@
     </div>
   </footer>
 
-  <script type="module" src="assets/js/app.js?v=20261229a"></script>
+  <script type="module" src="assets/js/app.js?v=20261230a"></script>
 </body>
 </html>
